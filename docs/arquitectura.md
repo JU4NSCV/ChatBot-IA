@@ -9,7 +9,7 @@ DilemaBot es una aplicación **RAG** (*retrieval-augmented generation*): antes d
 ```mermaid
 flowchart TB
     subgraph FE["frontend/"]
-        UI["Chat web<br/>index.html · js/app.js"]
+        UI["Landing index.html<br/>Chat chat.html · js/app.js"]
     end
     subgraph BE["backend/dilemabot/"]
         API["api/<br/>routes.py · schemas.py"]

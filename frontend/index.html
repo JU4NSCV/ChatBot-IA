@@ -3,48 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DilemaBot</title>
-  <meta name="description" content="Chatbot educativo sobre dilemas éticos de la IA en la comunicación y el periodismo, con respuestas citadas.">
+  <title>EvidencIA · Ética e IA en la comunicación</title>
+  <meta name="description" content="EvidencIA, solución al reto DilemaBot (UTPL): asistente que analiza dilemas éticos de la IA en la comunicación y el periodismo, con respuestas citadas en fuentes verificables.">
+  <meta name="theme-color" content="#141a2e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="DilemaBot, inicio">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="3" y="6" width="26" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
-        <path d="M10 24v5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M11 15h4M17 12l4 6M21 12l-4 6" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-      <span>DilemaBot</span>
-    </a>
-    <span id="estado" class="status" role="status">Comprobando modelo…</span>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="EvidencIA, inicio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="6" width="26" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M10 24v5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M11 15h4M17 12l4 6M21 12l-4 6" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>Evidenc<span class="hl">IA</span></span>
+        <span class="tag">UTPL</span>
+      </a>
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="#que-hace">Qué hace</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#garantias">Garantías</a>
+        <a href="#prototipo">Prototipo</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="chat.html">Probar ahora</a>
+    </div>
   </header>
 
-  <main class="layout">
-    <section class="thread" id="hilo" aria-live="polite" aria-label="Conversación">
-      <div class="intro" id="intro">
-        <p class="label">01 · Ética, IA y comunicación</p>
-        <h1>Pregunta sobre un dilema ético en periodismo</h1>
-        <p class="lead">Respondo solo con el corpus validado del proyecto y cito cada fuente. Si no tengo evidencia, te lo digo.</p>
-        <div class="suggestions" id="sugerencias">
-          <button type="button" class="chip-btn" data-q="¿Debo avisar a la audiencia si una nota se redactó con IA?"><span>A · Concepto</span>¿Debo avisar si una nota se redactó con IA?</button>
-          <button type="button" class="chip-btn" data-q="¿Qué protege la Constitución argentina sobre el secreto de las fuentes periodísticas?"><span>B · Norma</span>¿Qué protege la Constitución sobre el secreto de las fuentes?</button>
-          <button type="button" class="chip-btn" data-q="Un medio quiere entrenar un modelo de IA con notas firmadas por colaboradores. ¿Qué dilemas de autoría plantea?"><span>C · Dilema</span>Entrenar IA con notas de colaboradores: ¿qué dilemas de autoría plantea?</button>
+  <main id="contenido">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot" id="estado-dot"></span><span id="estado">Solución al reto DilemaBot · UTPL</span></p>
+          <h1>Ética e IA en la comunicación, explicada con <span class="hl">fuentes verificables</span></h1>
+          <p class="lead">Pregunta, explora casos y analiza dilemas éticos del periodismo y la comunicación digital. Cada respuesta cita el artículo exacto del que sale.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="chat.html">
+              Iniciar conversación
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+          <p class="mono-note">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.5v4c0 3.2 2.3 5.8 5.5 7 3.2-1.2 5.5-3.8 5.5-7v-4L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m5.5 8 1.8 1.8L10.8 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Primero la fuente, después la respuesta
+          </p>
+        </div>
+
+        <figure class="demo" aria-label="Ejemplo de conversación con EvidencIA">
+          <div class="demo-head">
+            <span class="demo-avatar" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="15" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12.5" cy="15.5" r="1.8" fill="currentColor"/><circle cx="19.5" cy="15.5" r="1.8" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <strong>Evidenc<span class="hl">IA</span></strong>
+              <span class="demo-state">Corpus validado</span>
+            </div>
+            <span class="tag tag-dark">Prototipo</span>
+          </div>
+          <div class="demo-body">
+            <p class="bubble-user">Un medio quiere entrenar un modelo de IA con notas firmadas por colaboradores. ¿Qué dilemas de autoría plantea?</p>
+            <div class="bubble-bot">
+              <p>Es un dilema de <strong>autoría y consentimiento</strong>. Las notas firmadas son obra de sus autores, y su reproducción requiere autorización<a class="cite" tabindex="-1">1</a>. Conviene además informar a la audiencia del uso de IA<a class="cite" tabindex="-1">2</a>.</p>
+              <ul class="demo-src">
+                <li><span>[1]</span> Ley 11.723 (Argentina), art. 29</li>
+                <li><span>[2]</span> Guía ADEPA para el uso de la IA</li>
+              </ul>
+            </div>
+          </div>
+          <div class="demo-input" aria-hidden="true">
+            <span>Escribe tu pregunta…</span>
+            <span class="demo-send"><svg viewBox="0 0 20 20"><path d="M10 15V5m-4 4 4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 · Qué hace -->
+    <section class="section light" id="que-hace">
+      <div class="wrap">
+        <p class="eyebrow">01 · Qué hace</p>
+        <h2>Tres formas de guiar tu discernimiento ético</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="card-key">A</span>
+            <h3>Consultar conceptos</h3>
+            <p>Principios éticos y normas clave del periodismo, explicados con claridad y con su artículo de origen.</p>
+          </article>
+          <article class="card">
+            <span class="card-key key-blue">B</span>
+            <h3>Explorar casos</h3>
+            <p>Situaciones reales de la profesión relacionadas con tu pregunta: autoría, fuentes, datos personales.</p>
+          </article>
+          <article class="card">
+            <span class="card-key">C</span>
+            <h3>Analizar dilemas</h3>
+            <p>Describe una situación y recibe un análisis fundamentado en el corpus, con las tensiones en juego.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <form class="console" id="formulario" autocomplete="off">
-      <label for="mensaje" class="sr-only">Escribe tu pregunta</label>
-      <textarea id="mensaje" name="mensaje" rows="1" maxlength="2000" placeholder="Escribe tu pregunta sobre ética, IA y periodismo…" required></textarea>
-      <button type="submit" id="enviar" class="btn-primary">Enviar</button>
-    </form>
-    <p class="footnote">DilemaBot es un prototipo educativo. Verifica las fuentes citadas antes de tomar decisiones. La conversación no se guarda en el servidor.</p>
+    <!-- 02 · Cómo funciona -->
+    <section class="section light alt" id="como-funciona">
+      <div class="wrap">
+        <p class="eyebrow">02 · Cómo funciona</p>
+        <h2>Primero busca, después responde</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-n">01</span>
+            <h3>Busca</h3>
+            <p>Recupera los artículos más pertinentes de un corpus jurídico y ético validado, por palabras clave y por significado.</p>
+          </li>
+          <li>
+            <span class="step-n">02</span>
+            <h3>Redacta</h3>
+            <p>El modelo responde usando únicamente esa evidencia, sin conocimiento externo ni datos inventados.</p>
+          </li>
+          <li>
+            <span class="step-n">03</span>
+            <h3>Cita</h3>
+            <p>Cada afirmación remite al artículo exacto, con enlace al documento original para verificarlo.</p>
+          </li>
+        </ol>
+        <p class="fallback"><span class="mono">Sin evidencia</span> <span aria-hidden="true">→</span> responde «No lo sé» en lugar de improvisar.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Garantías -->
+    <section class="section light" id="garantias">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">03 · Garantías</p>
+          <h2>Un recurso educativo con respuestas trazables</h2>
+          <p class="section-lead">Para estudiantes, docentes y periodistas que necesitan saber de dónde sale cada respuesta.</p>
+          <ul class="principles" aria-label="Principios que aborda">
+            <li>Veracidad</li><li>Transparencia</li><li>Autoría</li><li>Privacidad</li>
+            <li>Independencia</li><li>Pluralismo</li><li>Responsabilidad</li>
+          </ul>
+        </div>
+        <dl class="guarantees">
+          <div>
+            <dt>Trazabilidad</dt>
+            <dd>Cada cita enlaza al artículo y a su PDF original.</dd>
+          </div>
+          <div>
+            <dt>Control</dt>
+            <dd>Elimina citas inexistentes y avisa si una norma fue modificada o derogada.</dd>
+          </div>
+          <div>
+            <dt>Privacidad</dt>
+            <dd>La conversación vive en tu navegador; el servidor no guarda preguntas.</dd>
+          </div>
+          <div>
+            <dt>Independencia</dt>
+            <dd>Funciona con un modelo local sin costo o en la nube, con un solo cambio de configuración.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 04 · Prototipo -->
+    <section class="section dark" id="prototipo">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-dark">04 · Prototipo funcional</p>
+        <h2>Ya funciona</h2>
+        <dl class="stats">
+          <div><dt>Normas y guías indexadas</dt><dd>8</dd></div>
+          <div><dt>Fragmentos en el corpus</dt><dd>1.172</dd></div>
+          <div><dt>Pruebas automáticas</dt><dd>36</dd></div>
+          <div><dt>Errores en la calibración del «No lo sé»</dt><dd>0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <h2>Un buen asistente también sabe decir <span class="hl">«no lo sé»</span>.</h2>
+        <p>Reconoce las consultas fuera de su dominio y nunca inventa respuestas.</p>
+        <a class="btn btn-primary" href="chat.html">Probar el prototipo</a>
+      </div>
+    </section>
   </main>
 
-  <script src="js/app.js"></script>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>UTPL · Retos Semestre Ascendere 2026 <span class="sep">·</span> <span class="mono">Computación × Comunicación</span></p>
+      <p><span class="ods">ODS 16</span> <span class="mono">Paz, justicia e instituciones sólidas</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Muestra si el prototipo está listo para conversar (no bloquea la página si falla).
+    fetch("/api/salud")
+      .then((r) => r.json())
+      .then((d) => {
+        const ok = d.indice && d.indice.cargado && d.llm && d.llm.ok;
+        document.getElementById("estado-dot").classList.add(ok ? "on" : "off");
+        document.getElementById("estado").textContent = ok
+          ? "Prototipo en línea · reto DilemaBot"
+          : "Solución al reto DilemaBot · UTPL";
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>

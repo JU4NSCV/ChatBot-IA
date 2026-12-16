@@ -1,12 +1,14 @@
-# 🤖 DilemaBot — Reto 2026
+# 🤖 EvidencIA — Reto DilemaBot 2026
 
 > **UTPL · Retos Semestre Ascendere** · Octubre 2026 – Enero 2027
+>
+> *Primero la fuente, después la respuesta.* EvidencIA es nuestra solución al reto **DilemaBot**.
 
 **Desarrollo de un chatbot inteligente para el análisis de dilemas éticos en comunicación y periodismo.**
 
 `Computación × Comunicación` · `Aprendizaje Basado en Retos` · `16 semanas` · `Alcance internacional` · `ODS 16`
 
-![Infografía DilemaBot](docs/reto/img/dilema-bot.jpeg)
+![Infografía del reto DilemaBot](docs/reto/img/dilema-bot.jpeg)
 
 ---
 
@@ -24,7 +26,7 @@ Cada decisión técnica toca un principio profesional. El proyecto de investigac
 
 > 🧑 **Usuario:** ¿Debo avisar a la audiencia si una nota se redactó con IA?
 >
-> 🤖 **DilemaBot:** Es un dilema de transparencia y autoría. Revisemos los principios y casos relacionados.
+> 🤖 **EvidencIA:** Es un dilema de transparencia y autoría. Revisemos los principios y casos relacionados.
 >
 > ↳ *Fuente: corpus validado del proyecto*
 
@@ -97,7 +99,7 @@ F7                                                 ██ ██
 
 ---
 
-## Un buen DilemaBot también sabe decir «no lo sé»
+## EvidencIA también sabe decir «no lo sé»
 
 Reconoce consultas fuera de su dominio y no inventa respuestas cuando falta evidencia.
 
@@ -109,7 +111,7 @@ Requisitos: Python 3.12 o superior y Docker (para Ollama, que genera las respues
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"   # instala el paquete dilemabot y sus comandos
+.venv/bin/pip install -e ".[dev]"   # instala el paquete dilemabot (nombre interno) y sus comandos
 cp .env.example .env                # modelo, hilos de CPU, umbrales…
 
 docker compose up -d                                # Ollama en http://localhost:11434
@@ -122,7 +124,7 @@ docker compose exec ollama ollama pull bge-m3       # embeddings para la búsque
 
 Para responder con Claude en vez de Ollama: `LLM_PROVIDER=claude` y `ANTHROPIC_API_KEY` en `.env` (ver [arquitectura](docs/arquitectura.md#proveedores-de-modelos)).
 
-Abrir <http://localhost:8000>. Sin Ollama la aplicación arranca igual, pero el chat muestra el error del modelo; `dilemabot-ingest --sin-vectores` genera un índice solo con búsqueda por palabras clave (BM25).
+Abrir <http://localhost:8000> (landing; el chat está en `/chat.html`). Sin Ollama la aplicación arranca igual, pero el chat muestra el error del modelo; `dilemabot-ingest --sin-vectores` genera un índice solo con búsqueda por palabras clave (BM25).
 
 | Comando | Para qué |
 |---|---|

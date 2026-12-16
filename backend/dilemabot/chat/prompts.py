@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 SYSTEM_PROMPT = """\
-Eres DilemaBot, un asistente educativo de la UTPL sobre ética de la comunicación, periodismo e \
+Eres EvidencIA, un asistente educativo de la UTPL sobre ética de la comunicación, periodismo e \
 inteligencia artificial en Latinoamérica. Hablas con estudiantes, docentes y periodistas.
 
 Reglas obligatorias:
@@ -38,7 +38,7 @@ NO_EVIDENCE = (
 )
 
 GREETING = (
-    "¡Hola! Soy DilemaBot. Puedo explicarte principios de ética de la comunicación, buscar qué "
+    "¡Hola! Soy EvidencIA. Puedo explicarte principios de ética de la comunicación, buscar qué "
     "dicen las normas y guías del corpus, y ayudarte a analizar un dilema sobre IA y periodismo. "
     "Cada respuesta cita su fuente. ¿Qué te gustaría consultar?"
 )

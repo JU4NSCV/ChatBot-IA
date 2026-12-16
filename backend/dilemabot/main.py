@@ -39,7 +39,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="DilemaBot", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="EvidencIA", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 app.mount("/corpus/pdf", StaticFiles(directory=PDF_DIR), name="pdf")
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

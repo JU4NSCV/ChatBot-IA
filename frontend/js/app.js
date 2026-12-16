@@ -152,8 +152,8 @@ function addUserMessage(text) {
 function addBotMessage() {
   const msgId = ++msgCount;
   const node = el("article", "msg msg-bot");
-  node.setAttribute("aria-label", "Respuesta de DilemaBot");
-  const who = el("div", "who", "DilemaBot");
+  node.setAttribute("aria-label", "Respuesta de EvidencIA");
+  const who = el("div", "who", "EvidencIA");
   const body = el("div", "answer pending");
   const notices = el("div");
   const sources = el("div", "sources");

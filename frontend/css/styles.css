@@ -55,6 +55,7 @@ a { color: var(--blue-text); }
   color: var(--text); text-decoration: none;
   font: 800 1.15rem var(--font-head); letter-spacing: -0.02em;
 }
+.brand-ia { color: var(--accent); }
 .brand-mark { width: 30px; height: 30px; color: var(--text); }
 .status {
   font: 500 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
