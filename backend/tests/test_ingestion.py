@@ -1,3 +1,4 @@
+import pytest
 from dilemabot.core.config import DOCS_DIR
 from dilemabot.ingestion.segment import segment
 
@@ -48,3 +49,63 @@ def test_fragmentos_acotados_e_ids_unicos(index):
     assert all(len(c["texto"]) <= 1800 for c in index.chunks)
     ids = [c["id"] for c in index.chunks]
     assert len(ids) == len(set(ids))
+
+
+@pytest.mark.parametrize(
+    "line, numero",
+    [
+        ("### Art. 42.1.- Protección a los trabajadores de la comunicación.", "42.1"),
+        ("### Art. 55-A. Fica criada a ANPD.", "55-A"),
+        ("### Art. 9º-B A utilização na propaganda eleitoral de conteúdo sintético", "9-B"),
+        ("### Artículo 6o. La manifestación de las ideas", "6"),
+        ("### Artigo 3º", "3"),
+        ("### Artículo 5°.- De la radiodifusión digital", "5"),
+        ("### Art. 1.- El Ecuador es un Estado constitucional", "1"),
+        ("ARTICULO 14 bis.- El trabajo", "14 bis"),
+    ],
+)
+def test_numeros_de_articulo_de_otros_paises(line, numero):
+    chunks = segment(f"# Ley\n\n{line} Texto suficiente para no ser ruido en el corpus.\n", "x", "Ley X")
+    assert chunks[0].articulo == numero and chunks[0].cita.endswith(f"art. {numero}")
+
+
+def test_embeddings_reutiliza_los_fragmentos_sin_cambios():
+    import asyncio
+
+    import numpy as np
+
+    from dilemabot.ingestion.cli import _embed_all
+
+    class Counter:
+        asked: list[str] = []
+
+        async def embed(self, texts):
+            self.asked += texts
+            return [[1.0, 0.0] for _ in texts]
+
+    provider = Counter()
+    known = {"viejo": np.asarray([0.0, 2.0], dtype=np.float32)}
+    arr = asyncio.run(_embed_all(provider, ["viejo", "nuevo", "nuevo"], known))
+    assert provider.asked == ["nuevo"]  # ni el conocido ni el repetido se recalculan
+    assert arr.tolist() == [[0.0, 1.0], [1.0, 0.0], [1.0, 0.0]]
+
+
+def test_si_ollama_falla_no_se_toca_el_indice(tmp_path, monkeypatch, capsys):
+    from dilemabot.core.config import Settings
+    from dilemabot.ingestion import cli
+    from dilemabot.llm import LLMError
+
+    (tmp_path / "chunks.jsonl").write_text("viejo\n", encoding="utf-8")
+    (tmp_path / "embeddings.npy").write_bytes(b"viejo")
+
+    class Down:
+        async def embed(self, texts):
+            raise LLMError("Ollama apagado")
+
+    monkeypatch.setattr(cli, "load_settings", lambda: Settings(index_dir=tmp_path))
+    monkeypatch.setattr(cli, "get_provider", lambda settings: Down())
+    monkeypatch.setattr(cli, "assign_pages", lambda found, pdf: 0)
+    assert cli.main([]) == 1
+    assert (tmp_path / "chunks.jsonl").read_text(encoding="utf-8") == "viejo\n"
+    assert (tmp_path / "embeddings.npy").read_bytes() == b"viejo"
+    assert "No se tocó el índice anterior" in capsys.readouterr().err

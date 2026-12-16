@@ -108,3 +108,27 @@ Es una tabla de 13 entradas que vincula cada norma o guía con el tipo de medio,
 ## Alcance de este resumen
 
 Se leyeron completos los documentos 4, 6, 7, 11, 12 y Normas. De la Ley 26.522 se leyeron los objetivos y las reglas de concentración y contenidos, parte de las sanciones y solo el inicio de los decretos, pero no las notas. De la Constitución se leyó la primera parte y artículos sueltos de la segunda.
+
+## Otros países (desde el 16-dic-2026)
+
+Los documentos de Brasil están en portugués, salvo la LGPD, que es la traducción oficial al español de la ANPD. El bot responde siempre en español.
+
+| País | Documento | Tipo | Vigencia |
+|---|---|---|---|
+| Brasil | [LGPD, Ley 13.709](documentos/br-lgpd.md) | ley | vigente |
+| Brasil | [Marco Civil da Internet, Lei 12.965](documentos/br-marco-civil.md) | ley | vigente |
+| Brasil | [Resolução TSE 23.610 (con la 23.755/2026): IA y deepfakes en la propaganda electoral](documentos/br-tse-23610.md) | ley | vigente |
+| Brasil | [Código de Ética dos Jornalistas, FENAJ 2025](documentos/br-fenaj-codigo.md) · [2007](documentos/br-fenaj-codigo-2007.md) · [página de la ABI](documentos/br-abi-codigo.md) | guía | 2025 vigente; las otras, anteriores |
+| Brasil | [Código CONAR 2026](documentos/br-conar-codigo.md) · [versión Secom](documentos/br-secom-codigo.md) | guía | 2026 vigente; Secom, anterior |
+| Brasil | [Propiedad intelectual (bufete)](documentos/br-propiedad-intelectual.md) | informe | página comercial, no es norma |
+| Colombia | [Ley 1581 de 2012, datos personales](documentos/co-ley-1581.md) | ley | vigente |
+| Colombia | [Funciones de la Corte Constitucional](documentos/co-corte-funciones.md) | informe | vigente |
+| Ecuador | [Ley Orgánica de Comunicación](documentos/ec-loc.md) | ley | por verificar (reformas posteriores a 2019) |
+| Ecuador | [Constitución](documentos/ec-constitucion.md) | constitución | vigente (edición 2021) |
+| México | [Constitución Política](documentos/mx-constitucion.md) | constitución | vigente (reforma DOF 07-10-2026) |
+| México | [Ley General de Comunicación Social](documentos/mx-ley-comunicacion-social.md) | ley | vigente |
+| México | [Ética y autorregulación, CDHDF](documentos/mx-cdhcm-etica.md) · [Códigos de ética en México](documentos/mx-codigos-etica.md) | informe | — |
+| Perú | [Constitución](documentos/pe-constitucion.md) | constitución | vigente |
+| Perú | [Ley de Radio y Televisión 28278, comentada](documentos/pe-ley-radio-tv.md) | ley | por verificar |
+| Perú | [Base legal de la prensa, SIP](documentos/pe-sip-base-legal.md) | informe | — |
+| Todos | [Resumen del equipo](documentos/otros-paises-resumen.md) | tabla | — |

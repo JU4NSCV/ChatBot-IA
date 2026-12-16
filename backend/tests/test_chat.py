@@ -1,3 +1,4 @@
+from dataclasses import replace
 import asyncio
 import json
 
@@ -63,10 +64,20 @@ def test_respuesta_con_fuentes_y_citas_invalidas(index, settings):
 
 def test_sin_evidencia_no_llama_al_modelo(index, settings):
     provider = FakeProvider()
-    events = _run("receta de pizza napolitana", index, provider, settings)
+    events = _run("¿Qué síntomas tiene la gripe?", index, provider, settings)
     assert provider.calls == []
     assert events[1]["text"] == NO_EVIDENCE
     assert events[-1]["motivo"] == "sin_evidencia"
+
+
+def test_sin_embeddings_responde_no_lo_se(index, settings):
+    """Sin vectores, BM25 confunde «receta» con «recetas» (ingresos) de la LGPD: no se responde."""
+    provider = FakeProvider()
+    production = replace(settings, responder_sin_embeddings=False)
+    for question in ("receta de pizza napolitana", "¿Qué dice el art. 43 de la Constitución?"):
+        events = _run(question, index, provider, production)
+        assert provider.calls == [] and events[-1]["motivo"] == "sin_evidencia"
+        assert "buscador semántico no está disponible" in events[0]["avisos"][0]
 
 
 def test_saludo_sin_busqueda(index, settings):
@@ -100,7 +111,7 @@ def test_pregunta_nueva_fuera_de_dominio_no_hereda_evidencia(index, settings):
         Turn("usuario", "¿Qué protege la Constitución sobre el secreto de las fuentes periodísticas?"),
         Turn("bot", "Lo protege el art. 43 [1]."),
     ]
-    events = _run("¿Cuál es la capital de Francia?", index, provider, settings, history)
+    events = _run("¿Qué síntomas tiene la gripe?", index, provider, settings, history)
     assert provider.calls == [] and events[-1]["motivo"] == "sin_evidencia"
 
 
@@ -111,7 +122,9 @@ def test_error_del_proveedor(index, settings):
 
 def test_api_chat_sse(index_dir, monkeypatch):
     monkeypatch.setattr(main_module, "get_provider", lambda s: FakeProvider())
-    monkeypatch.setattr(main_module, "load_settings", lambda: Settings(index_dir=index_dir))
+    monkeypatch.setattr(main_module, "load_settings", lambda: Settings(
+        index_dir=index_dir, responder_sin_embeddings=True, busqueda_web=False, ollama_precalentar=False
+    ))
     with TestClient(main_module.app) as client:
         salud = client.get("/api/salud").json()
         assert salud["indice"]["cargado"] and salud["llm"]["ok"]
@@ -126,3 +139,16 @@ def test_api_chat_sse(index_dir, monkeypatch):
         assert client.post("/api/chat", json={"mensaje": "x" * 2001}).status_code == 422
         assert client.get("/").status_code == 200
 
+
+
+def test_cambio_de_escritura_corta_la_respuesta(index, settings):
+    """qwen2.5 se pasó al chino a mitad de una respuesta: lo que sigue ya no sale del corpus."""
+    provider = FakeProvider("Según el art. 19 [1], debe retirarlo dentro del plazo和技术细节 包括 más")
+
+    async def collect():
+        return [e async for e in answer("¿Qué dice el Marco Civil da Internet sobre el art. 19?", [], index, provider, settings)]
+
+    events = asyncio.run(collect())
+    text = "".join(e["text"] for e in events if e["type"] == "token")
+    assert "和" not in text and text.endswith("…")
+    assert events[-1]["cortada"] is True

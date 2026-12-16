@@ -11,7 +11,7 @@ from __future__ import annotations
 import asyncio
 
 from ..chat import has_evidence
-from ..core.config import FUENTES_PATH, load_settings
+from ..core.config import FUENTES_PATH, load_settings, utf8_console
 from ..llm import get_provider
 from ..retrieval import Index, SearchResult
 
@@ -63,6 +63,7 @@ def imprimir(titulo: str, filas) -> None:
 
 
 async def main() -> None:
+    utf8_console()
     settings = load_settings()
     index = Index.load(settings.index_dir, FUENTES_PATH)
     if index.embeddings is None:

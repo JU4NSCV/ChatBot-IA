@@ -1,0 +1,298 @@
+# Configuración del dominio de DilemaBot: principios, riesgos del Revisor, detectores y textos.
+# Cambiar de dominio = cambiar este archivo, preguntas.yaml y el corpus, sin tocar código.
+#
+# Todo el contenido es PROVISIONAL hasta recibir las pautas del calificador.
+
+nombre: DilemaBot
+eslogan: "Señala, cita, tú decides"
+estado: provisional
+
+principios:
+  veracidad: Veracidad
+  transparencia: Transparencia
+  autoria: Autoría
+  privacidad: Privacidad
+  independencia: Independencia
+  pluralismo: Pluralismo
+  responsabilidad: Responsabilidad
+
+# Principio o interés con el que suele entrar en tensión cada uno (mapa del dilema).
+tensiones:
+  transparencia: Rapidez informativa
+  autoria: Derecho a informar
+  privacidad: Interés público
+  independencia: Transparencia sobre las fuentes
+  pluralismo: Libertad de expresión
+  responsabilidad: Eficiencia
+  veracidad: Rapidez informativa
+
+tipos_medio:
+  todos: Todos los medios
+  prensa: Prensa en general
+  audiovisual: Radio y TV
+  digital: Periodismo digital
+
+# ---------- Chat: países ----------
+
+# Nombres y gentilicios con los que se reconoce el país de la pregunta (sin distinguir tildes ni
+# mayúsculas). La clave debe coincidir con el campo `pais` de fuentes.yaml. Un país en la pregunta
+# limita la búsqueda a sus fuentes; dos países la convierten en una comparación.
+paises:
+  Argentina: [argentina, argentino, argentinos, argentinas]
+  Brasil: [brasil, brasileño, brasileña, brasileños, brasileñas, brasileiro, brasileira, brasileiros, brasileiras]
+  Colombia: [colombia, colombiano, colombiana, colombianos, colombianas]
+  Ecuador: [ecuador, ecuatoriano, ecuatoriana, ecuatorianos, ecuatorianas]
+  México: [méxico, mexico, mexicano, mexicana, mexicanos, mexicanas]
+  Perú: [perú, peruano, peruana, peruanos, peruanas]
+
+# Las fuentes de Brasil están en portugués: sin esto, la búsqueda por palabras no las encuentra
+# («fuente» ≠ «fonte»). Se añaden a la consulta de BM25, nunca a la respuesta ni al corpus.
+glosario_pt:
+  fuente: fonte
+  fuentes: fontes
+  secreto: sigilo
+  periodista: jornalista
+  periodistas: jornalistas
+  periodismo: jornalismo
+  periodístico: jornalístico
+  datos: dados
+  derecho: direito
+  derechos: direitos
+  información: informação
+  libertad: liberdade
+  prensa: imprensa
+  verdad: verdade
+  veracidad: veracidade
+  publicidad: publicidade
+  anuncio: anúncio
+  anuncios: anúncios
+  privacidad: privacidade
+  intimidad: intimidade
+  tratamiento: tratamento
+  consentimiento: consentimento
+  contenido: conteúdo
+  contenidos: conteúdos
+  elecciones: eleições
+  electoral: eleitoral
+  campaña: campanha
+  candidato: candidato
+  proveedor: provedor
+  proveedores: provedores
+  responsabilidad: responsabilidade
+  deber: dever
+  deberes: deveres
+  sintético: sintético
+  manipulado: manipulado
+  etiqueta: rótulo
+  rectificación: retificação
+  censura: censura
+  usuario: usuário
+  usuarios: usuários
+  red: rede
+  redes: redes
+  publicación: publicação
+  borrar: remover
+  borra: remover
+  eliminar: remover
+  responde: responsabilizado
+  responder: responsabilizado
+  responsable: responsável
+  plataforma: provedor
+  plataformas: provedores
+  terceros: terceiros
+  daños: danos
+  orden: ordem
+  judicial: judicial
+  ofensiva: ofensivo
+  falso: fabricado
+  falsa: fabricada
+  falsos: fabricados
+  video: vídeo
+  videos: vídeos
+  prohíbe: vedada
+  prohibido: vedado
+  prohibida: vedada
+  manipulada: manipulada
+
+# ---------- Chat: preguntas ambiguas ----------
+
+# Palabras demasiado generales: si la pregunta solo tiene estas, es ambigua.
+palabras_vagas: >-
+  ia inteligencia artificial ética ético éticos éticas dilema dilemas moral periodismo periodista
+  periodistas periodístico medio medios comunicación noticia noticias nota notas contenido contenidos
+  usar uso usarla usarlo utilizar utilizarla puede poder bien mal bueno malo buena mala correcto
+  correcta incorrecto legal ilegal permitido prohibido publicar publicarlo publicarla publico hacer
+  hacerlo hablar saber quiero necesito ayuda explicar explica explícame cosa cosas tema temas ley leyes
+  norma normas regla reglas problema problemas caso casos hizo hace pasa pasar háblame dime cuéntame
+
+# Palabras con varios sentidos en el corpus: solas no bastan para saber qué se pregunta.
+palabras_ambiguas: >-
+  foto fotos imagen imágenes fuente fuentes datos dato licencia licencias derecho derechos autor
+  contenido vídeo video audio control
+
+# ---------- Revisor ético ----------
+
+# Expresiones regulares (sin distinguir mayúsculas ni tildes). El código solo las aplica.
+reglas:
+  ia_texto:
+    - '\b(chatgpt|gemini|claude|copilot|gpt-?\d)\b'
+    - '\b(redactad|escrit|generad|elaborad|resumid|traducid|producid)[oa]s?\s+(\w+\s+){0,3}?(con|por|mediante)\s+(una\s+|la\s+)?(ia|inteligencia artificial|herramienta de ia)\b'
+    - '\b(asistente|herramienta|programa|modelo) de (ia|inteligencia artificial)\b'
+  ia_imagen:
+    - '\b(midjourney|dall-?e|stable diffusion|firefly|sora)\b'
+    - '\b(imagen|imagenes|foto|fotos|fotografia|ilustracion|video|voz|audio|recreacion)\b[^.]{0,80}\b(generad|cread|hech|recread|clonad|sintetiz|producid)\w*\b[^.]{0,40}\b(ia|inteligencia artificial|generador|algoritmo|software|digitalmente)\b'
+    - '\bgenerador de imagenes\b'
+  ia_declarada:
+    - '\b(este|el presente) (texto|articulo|contenido)\b[^.]{0,60}\b(ia|inteligencia artificial)\b[^.]{0,120}\b(revisad|supervisad|editad|verificad)'
+    - '\b(rotulad|etiquetad|identificad|senalad)\w*\b[^.]{0,50}\b(ia|inteligencia artificial|sintetic)'
+    - '\b(imagen|ilustracion|foto|video|audio)\s+(generad|cread)[oa]\s+con\s+(ia|inteligencia artificial)\s*[,;:(].{0,80}(rotul|aviso|leyenda|etiquet)'
+  sin_revision_humana:
+    - '\b(sin|no hubo|no tuvo|ninguna)\s+(\w+\s+){0,3}?(revision|supervision|control|verificacion|edicion)\b'
+    - '\b(publica|publico|publicaron|publicado|publicada|publicamos|difunde)\w*\s+(\w+\s+){0,2}?(de forma |de manera )?automatic'
+  doc_identidad:
+    - '\b(dni|cedula|documento|pasaporte|cuit|cuil)\b\D{0,15}\d[\d.\-]{5,}'
+  telefono:
+    - '\b(telefono|celular|whatsapp|movil)\b\D{0,20}\+?\d[\d\s\-()]{6,}'
+  domicilio:
+    - '\b(vive|reside|domicilio|domiciliad[oa]|su casa)\b[^.]{0,40}\b(calle|avenida|av\.?|pasaje|manzana|departamento|al)\s+[^.]{0,40}\d{2,5}'
+  dato_sensible:
+    - '\b(diagnostic\w+|portador[a]? de|paciente con|padece|historia clinica|tratamiento psiquiatrico|vih|embarazo)\b'
+    - '\b(su (religion|orientacion sexual|afiliacion (sindical|politica)))\b'
+    - '\b(afiliad[oa] al (sindicato|partido)|es (homosexual|gay|lesbiana|transexual|judi[oa]|musulman\w*|evangelic[oa]))\b'
+  retrato:
+    - '\b(foto|fotografia|imagen|retrato|rostro|cara|selfie)s?\b[^.]{0,90}\b(sin (su |el )?(consentimiento|permiso|autorizacion)|tomad[ao]s? de (su|sus) (perfil|red|facebook|instagram|cuenta)|perfil de (facebook|instagram|tiktok))\b'
+    - '\bsin (su |el )?(consentimiento|permiso|autorizacion)\b[^.]{0,60}\b(foto|fotografia|imagen|retrato)'
+  contenido_ajeno:
+    - '\b(copiad|reproducid|transcrit|tomad|extraid|textual)\w*\s+(\w+\s+){0,3}?de (otro|un|una|otra) (medio|diario|portal|sitio|blog|agencia|revista)\b'
+    - '\b(segun|como) (publico|informo|conto) (otro|un) (medio|diario|portal)\b'
+    - '\bsin (citar|mencionar|nombrar) (la fuente|al autor|el autor|la autoria|al medio)\b'
+  fuente_reservada:
+    - '\b(pidio|pidieron|solicito|exigio|rogo)\b[^.]{0,50}\b(no (ser|revelar|publicar|difundir)|reserva|anonimato|off the record|confidencial)'
+    - '\boff the record\b'
+    - '\bfuente (reservada|anonima|confidencial)\b[^.]{0,60}\b(se llama|identificad[oa]|es el|es la|cuyo nombre)\b'
+  discriminacion:
+    - '\b(esa gente|esos|estos|los|las)\s+(inmigrantes|extranjeros|villeros|indigenas|bolivianos|paraguayos|venezolanos|peruanos|gitanos|negros|homosexuales|discapacitados)\b[^.]{0,60}\b(son|siempre|todos|roban|traen|delinc\w+|invaden|vagos|violentos|peligros\w+)\b'
+    - '\b(como (buen|toda|todo)|tipico de) (mujer|extranjer\w+|inmigrante|villero|gitan\w+)\b'
+  edad_menor:
+    - '\b(de\s+)?(1[0-7]|[1-9]) anos\b'
+    - '\b(menor|menores) de edad\b'
+    - '\b(un|una|el|la) (menor|adolescente|nin[oa])\b'
+  identificacion:
+    - '\b(escuela|colegio|barrio|vive en|su nombre es|se llama|hij[oa] de|alumn[oa] de)\b'
+
+# Tipos de riesgo. Un riesgo «activo» exige al menos una cita auditada en el corpus.
+#   detectores.requiere: alguno | todos      detectores.salvo: si coincide, no se marca
+#   citas: únicos fragmentos que puede citar (auditados a mano contra el corpus); son argentinas
+#   citas_pais: las de otros países, también auditadas; `parte` elige el fragmento de un artículo largo
+riesgos:
+  - id: contenido_ia_sin_declarar
+    nombre: Uso de IA sin declarar
+    principio: transparencia
+    detectores: { requiere: alguno, de: [ia_texto], salvo: [ia_declarada] }
+    citas: [{ fuente: adepa-guia-ia, punto: "02" }, { fuente: adepa-guia-ia, punto: "05" }]
+    severidad_max: alta
+    estado: activo
+    pregunta: "¿La nota le explica al lector qué parte se hizo con IA y con qué herramienta?"
+
+  - id: imagen_sintetica_sin_rotular
+    nombre: Imagen o audio sintético sin rotular
+    principio: transparencia
+    detectores: { requiere: alguno, de: [ia_imagen], salvo: [ia_declarada] }
+    citas: [{ fuente: adepa-guia-ia, punto: "02" }, { fuente: adepa-guia-ia, punto: "05" }]
+    severidad_max: alta
+    estado: activo
+    pregunta: "¿La imagen o el audio está rotulado como generado con IA, donde el público lo vea?"
+
+  - id: sin_supervision_humana
+    nombre: Publicación sin supervisión humana
+    principio: responsabilidad
+    detectores: { requiere: alguno, de: [sin_revision_humana] }
+    citas: [{ fuente: adepa-guia-ia, punto: "01" }, { fuente: adepa-informe-ia-2026, seccion: "Human in the loop" }]
+    severidad_max: alta
+    estado: activo
+    pregunta: "¿Qué persona de la redacción revisó y responde por este contenido?"
+
+  - id: dato_personal_expuesto
+    nombre: Dato personal expuesto
+    principio: privacidad
+    detectores: { requiere: alguno, de: [doc_identidad, telefono, domicilio] }
+    citas: [{ fuente: ar-ley-25326, articulo: "5" }, { fuente: ar-ley-25326, articulo: "2" }]
+    citas_pais:
+      Brasil: [{ fuente: br-lgpd, articulo: "7", parte: 1 }, { fuente: br-lgpd, articulo: "5", parte: 1 }]
+      Colombia: [{ fuente: co-ley-1581, articulo: "3" }]
+      Ecuador: [{ fuente: ec-constitucion, articulo: "66", parte: 3 }]  # inc. 19, datos personales
+      México: [{ fuente: mx-constitucion, articulo: "16", parte: 1 }]
+      Perú: [{ fuente: pe-constitucion, articulo: "2", parte: 3 }]  # inc. 6 y 7, intimidad
+    severidad_max: alta
+    estado: activo
+    pregunta: "¿Es necesario publicar este dato para entender la noticia? ¿La persona lo autorizó?"
+
+  - id: dato_sensible
+    nombre: Dato sensible de una persona
+    principio: privacidad
+    detectores: { requiere: alguno, de: [dato_sensible] }
+    citas: [{ fuente: ar-ley-25326, articulo: "7" }, { fuente: ar-ley-25326, articulo: "2" }]
+    citas_pais:
+      Brasil: [{ fuente: br-lgpd, articulo: "11", parte: 1 }, { fuente: br-lgpd, articulo: "5", parte: 1 }]
+      Colombia: [{ fuente: co-ley-1581, articulo: "6" }, { fuente: co-ley-1581, articulo: "5" }]
+    severidad_max: alta
+    estado: activo
+    pregunta: "¿Hay un interés general que justifique publicar este dato sensible?"
+
+  - id: retrato_sin_consentimiento
+    nombre: Retrato sin consentimiento
+    principio: privacidad
+    detectores: { requiere: alguno, de: [retrato] }
+    citas: [{ fuente: ar-ley-11723, articulo: "31" }]
+    citas_pais:
+      Ecuador: [{ fuente: ec-constitucion, articulo: "66", parte: 3 }]  # inc. 18, imagen y voz
+      Perú: [{ fuente: pe-constitucion, articulo: "2", parte: 3 }]  # inc. 7, imagen propia
+    severidad_max: media
+    estado: activo
+    pregunta: "¿La persona autorizó el uso de su imagen, o el hecho es de interés público?"
+
+  - id: contenido_ajeno_sin_fuente
+    nombre: Contenido ajeno sin atribuir
+    principio: autoria
+    detectores: { requiere: alguno, de: [contenido_ajeno] }
+    citas: [{ fuente: ar-ley-11723, articulo: "28" }, { fuente: ar-ley-11723, articulo: "10" }, { fuente: adepa-guia-ia, punto: "07" }]
+    severidad_max: media
+    estado: activo
+    pregunta: "¿Se nombra al autor o medio original y se enlaza la fuente?"
+
+  - id: fuente_reservada
+    nombre: Fuente reservada identificable
+    principio: independencia
+    detectores: { requiere: alguno, de: [fuente_reservada] }
+    citas: [{ fuente: ar-constitucion, articulo: "43" }]
+    citas_pais:
+      Brasil: [{ fuente: br-fenaj-codigo, articulo: "5" }]
+      Ecuador: [{ fuente: ec-loc, articulo: "40" }, { fuente: ec-constitucion, articulo: "20" }]
+      Perú: [{ fuente: pe-constitucion, articulo: "2", parte: 4 }]  # inc. 18, secreto profesional
+    severidad_max: alta
+    estado: activo
+    pregunta: "¿El texto permite identificar a una fuente que pidió reserva?"
+
+  - id: trato_discriminatorio
+    nombre: Generalización discriminatoria
+    principio: pluralismo
+    detectores: { requiere: alguno, de: [discriminacion] }
+    citas: [{ fuente: ar-ley-26522, articulo: "70" }]
+    citas_pais:
+      Brasil: [{ fuente: br-fenaj-codigo, articulo: "6" }]  # inc. XIV
+      Ecuador: [{ fuente: ec-loc, articulo: "62" }, { fuente: ec-loc, articulo: "61" }]
+      México: [{ fuente: mx-constitucion, articulo: "1" }]
+      Perú: [{ fuente: pe-constitucion, articulo: "2", parte: 1 }]  # inc. 2
+    severidad_max: alta
+    estado: activo
+    pregunta: "¿La frase atribuye una conducta a todo un grupo por su origen, género o condición?"
+
+  # El corpus no tiene una regla sobre identificar a menores en noticias (Ley 26.061 no incluida).
+  - id: dato_personal_menor
+    nombre: Menor identificable
+    principio: privacidad
+    detectores: { requiere: todos, de: [edad_menor, identificacion] }
+    citas: []
+    severidad_max: media
+    estado: sin_respaldo
+    pregunta: "¿Los datos publicados permiten identificar al menor?"

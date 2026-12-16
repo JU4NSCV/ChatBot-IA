@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EvidencIA</title>
+  <title>EvidencIA · Señala, cita, tú decides</title>
   <meta name="description" content="Chatbot educativo sobre dilemas éticos de la IA en la comunicación y el periodismo, con respuestas citadas.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a2e'/%3E%3Cpath d='M8 16h6M18 11l6 10M24 11l-6 10' stroke='%23ff7a1a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fuentes.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="topbar">
     <a class="brand" href="/" aria-label="EvidencIA, inicio">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -20,31 +20,203 @@
       </svg>
       <span>Evidenc<span class="brand-ia">IA</span></span>
     </a>
+    <nav class="tabs" aria-label="Modos">
+      <a href="#chat" data-vista="chat">Chat</a>
+      <a href="#revisor" data-vista="revisor">Revisor</a>
+      <a href="#simulador" data-vista="simulador">Simulador</a>
+      <a href="#ayuda" data-vista="ayuda">Cómo usar</a>
+    </nav>
     <span id="estado" class="status" role="status">Comprobando modelo…</span>
   </header>
 
-  <main class="layout">
-    <section class="thread" id="hilo" aria-live="polite" aria-label="Conversación">
+  <div id="contenido" tabindex="-1">
+
+  <!-- ============ CHAT ============ -->
+  <main class="vista layout" id="vista-chat">
+    <div class="toolbar" role="toolbar" aria-label="Conversación">
+      <button type="button" class="btn-ghost" id="nueva">Nueva conversación</button>
+      <button type="button" class="btn-ghost" id="ver-historial" aria-expanded="false" aria-controls="panel-historial">Historial</button>
+      <button type="button" class="btn-ghost" id="ver-explorar" aria-expanded="false" aria-controls="panel-explorar">Explorar temas</button>
+      <button type="button" class="btn-ghost" id="ver-comparar" aria-expanded="false" aria-controls="panel-comparar">Comparar fuentes</button>
+      <button type="button" class="btn-ghost" id="exportar" disabled>Exportar</button>
+    </div>
+
+    <section class="panel" id="panel-historial" aria-label="Historial" hidden>
+      <div class="panel-head">
+        <h2>Tus conversaciones</h2>
+        <button type="button" class="btn-link" id="borrar-historial">Borrar mi historial</button>
+      </div>
+      <p class="hint">Se guardan solo en este navegador. Si compartes el equipo, bórralas al terminar.</p>
+      <ul id="lista-historial" class="plain-list"></ul>
+    </section>
+
+    <section class="panel" id="panel-explorar" aria-label="Explorar temas" hidden>
+      <div class="panel-head"><h2>Explora por categoría</h2></div>
+      <div id="categorias"></div>
+      <div id="categoria-preguntas" class="suggestions"></div>
+    </section>
+
+    <form class="panel" id="panel-comparar" aria-label="Comparar fuentes" hidden>
+      <div class="panel-head"><h2>Compara dos fuentes sobre un mismo tema</h2></div>
+      <div class="compare-grid">
+        <label>Primera fuente<select id="comparar-a"></select></label>
+        <label>Segunda fuente<select id="comparar-b"></select></label>
+        <label class="wide">Tema<input id="comparar-tema" maxlength="300" placeholder="Por ejemplo: derechos de autor" required></label>
+        <button type="submit" class="btn-primary">Comparar</button>
+      </div>
+    </form>
+
+    <section class="thread" id="hilo" aria-label="Conversación">
       <div class="intro" id="intro">
-        <p class="label">01 · Ética, IA y comunicación</p>
+        <p class="label">Señala, cita, tú decides</p>
         <h1>Pregunta sobre un dilema ético en periodismo</h1>
-        <p class="lead">Respondo solo con el corpus validado del proyecto y cito cada fuente. Si no tengo evidencia, te lo digo.</p>
-        <div class="suggestions" id="sugerencias">
-          <button type="button" class="chip-btn" data-q="¿Debo avisar a la audiencia si una nota se redactó con IA?"><span>A · Concepto</span>¿Debo avisar si una nota se redactó con IA?</button>
-          <button type="button" class="chip-btn" data-q="¿Qué protege la Constitución argentina sobre el secreto de las fuentes periodísticas?"><span>B · Norma</span>¿Qué protege la Constitución sobre el secreto de las fuentes?</button>
-          <button type="button" class="chip-btn" data-q="Un medio quiere entrenar un modelo de IA con notas firmadas por colaboradores. ¿Qué dilemas de autoría plantea?"><span>C · Dilema</span>Entrenar IA con notas de colaboradores: ¿qué dilemas de autoría plantea?</button>
+        <p class="lead">Soy un asistente automático. Respondo con el corpus validado del proyecto y cito cada fuente. Si no alcanza, te lo digo y busco en sitios confiables de la web, siempre con un aviso de que esa parte no está confirmada.</p>
+        <div class="suggestions">
+          <button type="button" class="chip-btn" data-q="¿Debo avisar a la audiencia si una nota se redactó con IA?"><span>Concepto</span>¿Debo avisar si una nota se redactó con IA?</button>
+          <button type="button" class="chip-btn" data-q="¿Qué protege la Constitución argentina sobre el secreto de las fuentes periodísticas?"><span>Norma</span>¿Qué protege la Constitución sobre el secreto de las fuentes?</button>
+          <button type="button" class="chip-btn" data-q="Un medio quiere entrenar un modelo de IA con notas firmadas por colaboradores. ¿Qué dilemas de autoría plantea?"><span>Dilema</span>Entrenar IA con notas de colaboradores: ¿qué dilemas de autoría plantea?</button>
         </div>
       </div>
     </section>
+    <p class="sr-only" id="anuncio" role="status"></p>
 
-    <form class="console" id="formulario" autocomplete="off">
-      <label for="mensaje" class="sr-only">Escribe tu pregunta</label>
-      <textarea id="mensaje" name="mensaje" rows="1" maxlength="2000" placeholder="Escribe tu pregunta sobre ética, IA y periodismo…" required></textarea>
-      <button type="submit" id="enviar" class="btn-primary">Enviar</button>
-    </form>
-    <p class="footnote">EvidencIA es un prototipo educativo. Verifica las fuentes citadas antes de tomar decisiones. La conversación no se guarda en el servidor.</p>
+    <div class="composer">
+      <div id="mejoras" class="improve" hidden></div>
+      <div class="filter-active" id="filtro-activo" hidden></div>
+      <form class="console" id="formulario" autocomplete="off">
+        <label for="mensaje" class="sr-only">Escribe tu pregunta</label>
+        <textarea id="mensaje" name="mensaje" rows="1" placeholder="Escribe tu pregunta sobre ética, IA y periodismo…" aria-describedby="aviso-campo"></textarea>
+        <button type="submit" id="enviar" class="btn-primary">Enviar</button>
+      </form>
+      <div class="composer-foot">
+        <button type="button" class="btn-link" id="mejorar">Mejorar mi pregunta</button>
+        <label class="level">Detalle
+          <select id="nivel">
+            <option value="breve">Breve</option>
+            <option value="didactico">Didáctico</option>
+            <option value="profesional">Profesional</option>
+          </select>
+        </label>
+        <label class="level" id="opcion-web" title="Si el corpus no alcanza, tu pregunta se envía a un buscador externo (Yahoo)"><input type="checkbox" id="usar-web" checked>Buscar en la web si no lo sé</label>
+        <span id="aviso-campo" class="field-note" role="status"></span>
+      </div>
+    </div>
+    <p class="footnote">No sustituye la asesoría jurídica ni profesional. Verifica las fuentes citadas. <span data-corpus></span></p>
   </main>
 
-  <script src="js/app.js"></script>
+  <!-- ============ REVISOR ============ -->
+  <main class="vista wide-layout" id="vista-revisor" hidden>
+    <section id="revisor-entrada" class="narrow">
+      <p class="label">Revisor ético</p>
+      <h1>Revisa tu borrador antes de publicarlo</h1>
+      <p class="lead">Pega tu nota. Señalo los párrafos que conviene revisar, siempre con la norma que lo respalda. La decisión es tuya.</p>
+      <form id="form-revisor">
+        <label for="borrador" class="field-label">Tu borrador <span class="private">Procesado en local · no se guarda</span></label>
+        <textarea id="borrador" class="draft-input" rows="12" placeholder="Pega aquí el texto. Separa los párrafos con una línea en blanco."></textarea>
+        <div class="row">
+          <button type="submit" class="btn-primary" id="revisar">Revisar borrador</button>
+          <label class="btn-ghost file-btn" for="archivo">Subir .txt, .docx o .pdf<input type="file" id="archivo" accept=".txt,.md,.docx,.pdf"></label>
+          <button type="button" class="btn-link" id="ejemplo">Usar un ejemplo</button>
+          <span id="contador" class="field-note">Máximo 15 párrafos o 2.500 palabras</span>
+        </div>
+        <div class="row">
+          <label for="pais-revisor" class="field-label">Normas de</label>
+          <select id="pais-revisor"><option value="Argentina">Argentina</option></select>
+        </div>
+        <div id="error-revisor" role="alert"></div>
+      </form>
+      <div id="bitacoras-guardadas"></div>
+    </section>
+
+    <section id="revisor-resultado" hidden>
+      <div class="review-head">
+        <div>
+          <h1 id="titulo-resultado" tabindex="-1">Borrador de nota</h1>
+          <p class="hint" id="resumen-revision" role="status"></p>
+        </div>
+        <button type="button" class="btn-ghost" id="otro-borrador">Revisar otro</button>
+      </div>
+      <div class="review-grid">
+        <div>
+          <ol class="draft" id="parrafos" aria-label="Párrafos del borrador"></ol>
+          <div id="caja-mapa" hidden>
+            <h2>Mapa del dilema</h2>
+            <div id="mapa" class="map" role="img" aria-label="Principios en tensión unidos a los párrafos y las normas citadas"></div>
+            <div class="row"><button type="button" class="btn-link" id="mapa-svg">Descargar SVG</button><button type="button" class="btn-link" id="mapa-png">Descargar PNG</button></div>
+          </div>
+        </div>
+        <div class="side">
+          <h2>Observaciones <span id="cuenta-obs" class="count"></span></h2>
+          <div id="aviso-revision"></div>
+          <ul id="observaciones" class="plain-list"></ul>
+          <label class="check"><input type="checkbox" id="incluir-texto"> Incluir el texto de los párrafos en la bitácora</label>
+          <button type="button" class="btn-primary full" id="descargar-bitacora">Descargar bitácora (PDF)</button>
+          <button type="button" class="btn-ghost full" id="guardar-bitacora">Guardar en este navegador</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SIMULADOR ============ -->
+  <main class="vista wide-layout" id="vista-simulador" hidden>
+    <section id="sim-lista" class="narrow">
+      <p class="label">Simulador</p>
+      <h1>Encuentra los problemas</h1>
+      <p class="lead">Lee un borrador como si fueras su editor. Marca los párrafos con un problema ético, di cuál es y justifica. Algunos borradores no tienen ninguno.</p>
+      <div id="sim-casos" class="suggestions"></div>
+      <p class="hint">Casos provisionales escritos por el equipo, pendientes de las pautas del calificador.</p>
+    </section>
+    <section id="sim-caso" hidden>
+      <div class="review-head">
+        <h1 id="sim-titulo" tabindex="-1"></h1>
+        <button type="button" class="btn-ghost" id="sim-volver">Elegir otro caso</button>
+      </div>
+      <ol class="draft sim" id="sim-parrafos"></ol>
+      <div class="row">
+        <button type="button" class="btn-primary" id="sim-corregir">Corregir</button>
+        <button type="button" class="btn-ghost" id="sim-pdf" hidden>Descargar mi bitácora (PDF)</button>
+      </div>
+      <div id="sim-resultado" role="status"></div>
+    </section>
+  </main>
+
+  <!-- ============ AYUDA ============ -->
+  <main class="vista layout help" id="vista-ayuda" hidden>
+    <p class="label">Cómo usar EvidencIA</p>
+    <h1>Señala, cita, tú decides</h1>
+    <h2>Chat</h2>
+    <p>Pregunta por un concepto, una norma o un dilema. Cada afirmación lleva un número: púlsalo para ver la fuente y abrir la página del PDF. Si tu pregunta es muy general, <strong>Mejorar mi pregunta</strong> te propone versiones que el corpus sí puede responder.</p>
+    <h2>Revisor</h2>
+    <p>Pega tu borrador y verás el estado de cada párrafo: <strong>Riesgo alto</strong>, <strong>Revisar</strong>, <strong>Sin respaldo en el corpus</strong> o <strong>Sin observaciones</strong>. Responde a cada observación con <em>Corregido</em> o <em>Justificar</em> y descarga la bitácora con tus decisiones.</p>
+    <p>«Sin observaciones» no significa que el texto sea ético: solo que no se activó ninguna de las señales que el Revisor conoce.</p>
+    <h2>Simulador</h2>
+    <p>Practica con borradores preparados. La corrección compara tus marcas con la respuesta anotada por el equipo y muestra la norma que la respalda.</p>
+    <h2>Límites</h2>
+    <ul>
+      <li>Es un sistema automático y puede equivocarse. Comprueba siempre la fuente citada.</li>
+      <li>No sustituye la asesoría jurídica ni profesional.</li>
+      <li>Su corpus validado reúne normas y guías de Argentina, Brasil, Colombia, Ecuador, México y Perú (los documentos de Brasil están en portugués; el bot responde en español). Cuando no alcanza, el Chat puede buscar en una lista de sitios confiables de internet. Esa parte aparece en un recuadro aparte y <strong>no está confirmada</strong>: abre las páginas antes de usarla.</li>
+      <li><span data-corpus></span></li>
+    </ul>
+    <h2>Tus datos</h2>
+    <ul>
+      <li>Las conversaciones y bitácoras se guardan solo en este navegador.</li>
+      <li>El servidor registra medidas (longitud, tiempos, puntajes), nunca el texto de tus preguntas ni de tus borradores.</li>
+      <li>Si valoras una respuesta, se guarda la valoración, el motivo, la fecha y las fuentes citadas, sin la pregunta.</li>
+      <li id="privacidad-modelo"></li>
+      <li id="privacidad-web">Si el corpus no alcanza y tienes activada <strong>Buscar en la web si no lo sé</strong>, tu pregunta se envía a un buscador externo (Yahoo). Antes se quitan correos, enlaces y números largos, pero no los nombres: no escribas datos personales o desactiva la casilla. Los borradores del Revisor nunca salen a la web.</li>
+    </ul>
+    <h2>Fuentes del corpus</h2>
+    <ul id="lista-fuentes"></ul>
+    <h2>Dónde consultar lo que no está aquí</h2>
+    <ul id="lista-directorio"></ul>
+  </main>
+  </div>
+
+  <!-- Solo se ve al imprimir o guardar como PDF -->
+  <section id="informe" aria-hidden="true"></section>
+
+  <script src="vendor/mermaid.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

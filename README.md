@@ -122,6 +122,17 @@ docker compose exec ollama ollama pull bge-m3       # embeddings para la búsque
 .venv/bin/uvicorn dilemabot.main:app --port 8000
 ```
 
+**Perfil del equipo.** Los comandos son los mismos; solo cambia `.env`:
+
+| Perfil | Para quién | Qué hacer en `.env` |
+|---|---|---|
+| **CPU** (por defecto) | Equipos sin GPU NVIDIA | Nada. En Intel Core Ultra, probar `OLLAMA_NUM_THREAD=10` |
+| **CPU + GPU** | Equipos con GPU NVIDIA y su controlador instalado | Quitar el `#` de `COMPOSE_PATH_SEPARATOR` y `COMPOSE_FILE`. Con 4 GB de VRAM, además `OLLAMA_NUM_GPU=21`, `OLLAMA_EMBED_CPU=1`, `LLM_NUM_CTX=5120` y `HISTORY_TURNS=2` |
+
+Con la GPU activa, `docker compose exec ollama ollama ps` muestra, tras una pregunta, qué parte del modelo usa la GPU y cuál la CPU.
+
+Cuando el corpus no alcanza, el Chat busca en los sitios de `knowledge/sitios_web.yaml` y muestra el resultado aparte, como **no confirmado**. La pregunta se envía a un buscador externo; para trabajar sin internet, pon `BUSQUEDA_WEB=0` en `.env`.
+
 Para responder con Claude en vez de Ollama: `LLM_PROVIDER=claude` y `ANTHROPIC_API_KEY` en `.env` (ver [arquitectura](docs/arquitectura.md#proveedores-de-modelos)).
 
 Abrir <http://localhost:8000> (landing; el chat está en `/chat.html`). Sin Ollama la aplicación arranca igual, pero el chat muestra el error del modelo; `dilemabot-ingest --sin-vectores` genera un índice solo con búsqueda por palabras clave (BM25).
@@ -130,6 +141,9 @@ Abrir <http://localhost:8000> (landing; el chat está en `/chat.html`). Sin Olla
 |---|---|
 | `.venv/bin/python -m pytest` | Pruebas automáticas |
 | `.venv/bin/dilemabot-calibrar` | Mide los puntajes de búsqueda y valida los umbrales de «no lo sé» |
+| `.venv/bin/dilemabot-evaluar` | Ejecuta el banco de preguntas y deja un CSV para puntuarlo a mano en `datos/evaluacion/` |
+| `.venv/bin/dilemabot-evaluar --sin-modelo` | Solo controles y búsqueda (segundos) |
+| `.venv/bin/dilemabot-evaluar --revisor` | Aciertos y falsas alarmas del Revisor |
 
 ## Estructura del repositorio
 
@@ -139,9 +153,11 @@ La carpeta de cada capa corresponde a un bloque de la [arquitectura](docs/arquit
 ChatBot-IA/
 ├── backend/dilemabot/       Servidor Python (FastAPI)
 │   ├── main.py              Punto de entrada: arma la app web
-│   ├── api/                 Capa HTTP: endpoints /api/chat (streaming), /api/salud, /api/fuentes
+│   ├── api/                 Capa HTTP: chat, revisor, simulador, sugerencias, valoración
 │   ├── chat/                Orquestación: flujo de respuesta, prompts y control (evidencia, citas)
+│   ├── analysis/            Revisor de borradores y simulador
 │   ├── retrieval/           Búsqueda híbrida BM25 + vectores sobre el índice
+│   ├── web/                 Búsqueda de respaldo en sitios confiables
 │   ├── ingestion/           Segmentación del corpus por artículo y generación del índice
 │   ├── llm/                 Proveedores de modelos intercambiables: Ollama (local) y Claude (API)
 │   ├── evaluation/          Calibración y evaluación de respuestas
@@ -150,6 +166,9 @@ ChatBot-IA/
 ├── frontend/                Interfaz web (HTML + CSS + JS sin dependencias)
 ├── knowledge/               Base de conocimiento
 │   ├── fuentes.yaml         Registro de fuentes: país, enlace, vigencia, motivo de inclusión
+│   ├── dominio.yaml         Principios, riesgos y artículos que los respaldan
+│   ├── preguntas.yaml       Preguntas curadas
+│   ├── casos/ evaluacion/   Borradores anotados y banco de pruebas
 │   ├── documentos/          Corpus en Markdown (lo que se ingiere)
 │   ├── pdf/                 Originales en PDF (se enlazan en las citas)
 │   └── indice/              Generado por dilemabot-ingest (no se versiona)
@@ -159,7 +178,8 @@ ChatBot-IA/
 │   ├── planificacion/       Plan de desarrollo y preguntas por fase
 │   ├── reto/                Propuesta del reto e infografías
 │   └── diseno/              Sistema de diseño y prototipo de la landing
-├── docker-compose.yml       Ollama en Docker
+├── docker-compose.yml       Ollama en Docker (perfil CPU)
+├── docker-compose.gpu.yml   Añade la GPU NVIDIA (perfil CPU + GPU)
 └── pyproject.toml           Dependencias y comandos del paquete
 ```
 
@@ -177,10 +197,11 @@ Estado y pendientes: [Avance de implementación](docs/avance_implementacion.md).
 
 ## Documentación del repositorio
 
+- [Manual de uso](docs/manual_usuario.md)
 - [Arquitectura del sistema](docs/arquitectura.md)
-- [Plan de desarrollo](docs/planificacion/Plan_Desarrollo_DilemaBot.md) · [Preguntas de planificación](docs/planificacion/Planificacion_DilemaBot.md)
+- [Plan de desarrollo](docs/planificacion/Plan_Desarrollo_DilemaBot.md) · [Plan v2](docs/planificacion/Plan_V2_DilemaBot.md) · [Preguntas de planificación](docs/planificacion/Planificacion_DilemaBot.md)
 - [Propuesta del reto (formulario completo)](docs/reto/Propuesta_Reto_DilemaBot_2026.md)
-- [Resumen de documentos del corpus](knowledge/resumen_documentos.md)
+- [Resumen de documentos del corpus](knowledge/resumen_documentos.md) · desde el 16-dic-2026 incluye Brasil, Colombia, Ecuador, México y Perú ([Plan v2 §18](docs/planificacion/Plan_V2_DilemaBot.md#18-corpus-ampliado-a-otros-países-16-dic-2026))
 - Corpus normativo en Markdown: [`knowledge/documentos/`](knowledge/documentos/) · Originales en PDF: [`knowledge/pdf/`](knowledge/pdf/)
 - Diseño: [`docs/diseno/DESIGN.md`](docs/diseno/DESIGN.md)
 - Infografías: [horizontal](docs/reto/img/dilema-bot.jpeg) · [vertical](docs/reto/img/dilema-bot1.jpeg)
