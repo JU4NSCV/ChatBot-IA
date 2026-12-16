@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dilemabot"
-version = "0.1.0"
+version = "0.2.0"
 description = "Chatbot RAG para analizar dilemas éticos de la IA en comunicación y periodismo (UTPL, Reto 2026)"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -15,6 +15,9 @@ dependencies = [
     "pyyaml>=6.0",
     "numpy>=2.0",
     "anthropic>=2.8",
+    "pypdf>=5.0",
+    "ddgs>=9.16",
+    "lxml>=5.0",
 ]
 
 [project.optional-dependencies]
@@ -23,6 +26,7 @@ dev = ["pytest>=8.0"]
 [project.scripts]
 dilemabot-ingest = "dilemabot.ingestion.cli:main"
 dilemabot-calibrar = "dilemabot.evaluation.calibrate:run"
+dilemabot-evaluar = "dilemabot.evaluation.run:main"
 
 [tool.setuptools.packages.find]
 where = ["backend"]

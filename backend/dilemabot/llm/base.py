@@ -27,6 +27,10 @@ class LLMProvider(Protocol):
         """Devuelve el texto de la respuesta en fragmentos, a medida que se genera."""
         ...
 
+    async def complete_json(self, messages: list[Message], schema: dict) -> dict:
+        """Devuelve un objeto JSON que cumple `schema`. Lanza LLMError si no lo ofrece o falla."""
+        ...
+
     async def embed(self, texts: list[str]) -> list[list[float]]:
         """Devuelve un vector por texto. Lanza LLMError si el proveedor no ofrece embeddings."""
         ...

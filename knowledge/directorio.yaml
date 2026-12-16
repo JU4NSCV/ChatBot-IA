@@ -1,0 +1,52 @@
+# Directorio de fuentes oficiales. Son enlaces estáticos: el bot no navega ni extrae nada de ellos.
+# Se muestran con el «No lo sé» (los que coinciden con `temas`) y en la página de ayuda.
+
+directorio:
+  - nombre: InfoLEG
+    descripcion: Texto y reformas de leyes y decretos argentinos
+    pais: Argentina
+    url: https://servicios.infoleg.gob.ar/infolegInternet/
+    temas: [ley, leyes, decreto, norma, artículo, vigente, derogada, resolución]
+    general: true
+  - nombre: Boletín Oficial de la República Argentina
+    descripcion: Publicación oficial de normas
+    pais: Argentina
+    url: https://www.boletinoficial.gob.ar/
+    temas: [ley, decreto, norma, resolución, disposición]
+  - nombre: Agencia de Acceso a la Información Pública (AAIP)
+    descripcion: Autoridad argentina de protección de datos personales
+    pais: Argentina
+    url: https://www.argentina.gob.ar/aaip
+    temas: [datos, privacidad, personales, información, pública, consentimiento]
+  - nombre: ENACOM
+    descripcion: Ente Nacional de Comunicaciones de Argentina
+    pais: Argentina
+    url: https://www.enacom.gob.ar/
+    temas: [radio, televisión, licencia, licencias, audiovisual, internet, telecomunicaciones]
+  - nombre: ADEPA
+    descripcion: Asociación de Entidades Periodísticas Argentinas
+    pais: Argentina
+    url: https://adepa.org.ar/
+    temas: [medios, periodismo, periodista, redacción, ia, inteligencia, artificial]
+  - nombre: FOPEA
+    descripcion: Foro de Periodismo Argentino
+    pais: Argentina
+    url: https://fopea.org/
+    temas: [periodista, periodismo, ética, código, fuentes]
+  - nombre: Registro Oficial del Ecuador
+    descripcion: Publicación oficial de normas ecuatorianas
+    pais: Ecuador
+    url: https://www.registroficial.gob.ec/
+    temas: [ecuador, ecuatoriana, ecuatoriano]
+  - nombre: Relatoría Especial para la Libertad de Expresión (CIDH)
+    descripcion: Estándares interamericanos de libertad de expresión
+    pais: Internacional
+    url: https://www.oas.org/es/cidh/expresion/
+    temas: [libertad, expresión, censura, américa, latinoamérica, colombia, perú, chile, méxico, uruguay, derechos]
+    general: true
+  - nombre: UNESCO, Recomendación sobre la ética de la IA
+    descripcion: Marco internacional sobre ética de la inteligencia artificial
+    pais: Internacional
+    url: https://www.unesco.org/es/artificial-intelligence/recommendation-ethics
+    temas: [ia, inteligencia, artificial, algoritmo, ética, europa, internacional]
+    general: true

@@ -1,0 +1,65 @@
+# Sitios en los que el chat puede buscar cuando el corpus no alcanza. Solo se aceptan páginas https
+# de estos dominios y sus subdominios; cualquier otro resultado se descarta.
+# Estar aquí significa «fuente reconocida», no «dato confirmado»: la respuesta siempre lleva el aviso.
+
+# Solo se busca si la pregunta toca el tema de DilemaBot (expresión regular, sin tildes ni mayúsculas).
+temas: >-
+  \b(periodis\w*|prensa|noticias?|reporter\w*|redaccion(es)?|medios? de comunicacion|en (los )?medios|comunicacion(al|es)?|comunicador\w*
+  |inteligencia artificial|ia|ai act|algoritm\w*|chatgpt|deepfakes?|desinformacion|fake news|bulos?
+  |etic[ao]s?|deontolog\w*|censura|libertad de expresion|derechos? de autor|propiedad intelectual|plagio
+  |privacidad|datos personales|derecho al olvido|derecho a la imagen|rectificacion|pluralismo|audiencias?)\b
+
+sitios:
+  # Organismos internacionales
+  - {dominio: unesco.org, nombre: UNESCO}
+  - {dominio: oas.org, nombre: OEA y CIDH}
+  - {dominio: corteidh.or.cr, nombre: Corte Interamericana de Derechos Humanos}
+  - {dominio: un.org, nombre: Naciones Unidas}
+  - {dominio: ohchr.org, nombre: ONU Derechos Humanos}
+  - {dominio: wipo.int, nombre: OMPI}
+  - {dominio: europa.eu, nombre: Unión Europea}
+  - {dominio: coe.int, nombre: Consejo de Europa}
+  - {dominio: oecd.org, nombre: OCDE}
+  - {dominio: cepal.org, nombre: CEPAL}
+  # Sitios oficiales de gobiernos
+  - {dominio: gob.ar, nombre: Gobierno de Argentina}
+  - {dominio: gov.ar, nombre: Gobierno de Argentina}
+  - {dominio: gob.ec, nombre: Gobierno de Ecuador}
+  - {dominio: gob.pe, nombre: Gobierno del Perú}
+  - {dominio: gov.co, nombre: Gobierno de Colombia}
+  - {dominio: gob.mx, nombre: Gobierno de México}
+  - {dominio: gob.cl, nombre: Gobierno de Chile}
+  - {dominio: bcn.cl, nombre: Biblioteca del Congreso Nacional de Chile}
+  - {dominio: gub.uy, nombre: Gobierno de Uruguay}
+  - {dominio: gob.es, nombre: Gobierno de España}
+  - {dominio: boe.es, nombre: Boletín Oficial del Estado (España)}
+  - {dominio: aepd.es, nombre: Agencia Española de Protección de Datos}
+  # Organizaciones de periodismo
+  - {dominio: rsf.org, nombre: Reporteros Sin Fronteras}
+  - {dominio: cpj.org, nombre: Comité para la Protección de los Periodistas}
+  - {dominio: ifj.org, nombre: Federación Internacional de Periodistas}
+  - {dominio: fundaciongabo.org, nombre: Fundación Gabo}
+  - {dominio: fopea.org, nombre: FOPEA}
+  - {dominio: adepa.org.ar, nombre: ADEPA}
+  - {dominio: sipiapa.org, nombre: Sociedad Interamericana de Prensa}
+  - {dominio: fape.es, nombre: FAPE (España)}
+  - {dominio: ijnet.org, nombre: Red de Periodistas Internacionales}
+  - {dominio: latamjournalismreview.org, nombre: LatAm Journalism Review}
+  - {dominio: laboratoriodeperiodismo.org, nombre: Laboratorio de Periodismo Luca de Tena}
+  - {dominio: ethicaljournalismnetwork.org, nombre: Ethical Journalism Network}
+  - {dominio: reutersinstitute.politics.ox.ac.uk, nombre: Reuters Institute (Oxford)}
+  - {dominio: poynter.org, nombre: Poynter}
+  # Publicaciones académicas
+  - {dominio: scielo.org, nombre: SciELO}
+  - {dominio: scielo.org.mx, nombre: SciELO México}
+  - {dominio: redalyc.org, nombre: Redalyc}
+  - {dominio: dialnet.unirioja.es, nombre: Dialnet}
+  - {dominio: utpl.edu.ec, nombre: UTPL}
+  # Medios con estándares editoriales públicos
+  - {dominio: bbc.com, nombre: BBC}
+  - {dominio: bbc.co.uk, nombre: BBC}
+  - {dominio: dw.com, nombre: Deutsche Welle}
+  - {dominio: reuters.com, nombre: Reuters}
+  - {dominio: apnews.com, nombre: Associated Press}
+  - {dominio: elpais.com, nombre: El País}
+  - {dominio: swissinfo.ch, nombre: Swissinfo}

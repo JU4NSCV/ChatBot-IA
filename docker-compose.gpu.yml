@@ -1,0 +1,18 @@
+# Perfil CPU + GPU (NVIDIA). Se suma a docker-compose.yml, que por sí solo es el perfil CPU.
+#
+# Para activarlo, en .env:
+#   COMPOSE_PATH_SEPARATOR=,
+#   COMPOSE_FILE=docker-compose.yml,docker-compose.gpu.yml
+#
+# Después se usa «docker compose up -d» como siempre. Lo que no quepa en la memoria de la
+# GPU lo ejecuta la CPU. Comprobar el reparto: docker compose exec ollama ollama ps
+
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

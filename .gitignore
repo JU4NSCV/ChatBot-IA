@@ -5,5 +5,7 @@ __pycache__/
 .env
 # Índice generado por `dilemabot-ingest`
 knowledge/indice/
+# Valoraciones y resultados de evaluación (locales)
+datos/
 *.egg-info/
 .claude/

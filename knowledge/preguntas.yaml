@@ -1,0 +1,75 @@
+# Preguntas que el corpus sí puede responder. Se usan en «Explorar», «Mejorar mi pregunta»,
+# las preguntas de seguimiento y la aclaración de preguntas ambiguas.
+#
+#   fuente + articulo | punto | seccion   dónde está la respuesta (lo comprueba una prueba automática)
+#   principios        claves de dominio.yaml
+#   tipo              concepto | norma | caso
+
+preguntas:
+  # ---- Transparencia e IA ----
+  - { texto: "¿Debo avisar a la audiencia si una nota se redactó con IA?", fuente: adepa-guia-ia, punto: "02", principios: [transparencia], tipo: concepto }
+  - { texto: "¿Qué detalles recomienda dar la Guía de ADEPA sobre las herramientas de IA utilizadas?", fuente: adepa-guia-ia, punto: "02", principios: [transparencia], tipo: norma }
+  - { texto: "¿Cómo puede un medio explicar a su público el uso de IA?", fuente: adepa-guia-ia, punto: "05", principios: [transparencia], tipo: concepto }
+  - { texto: "Un medio ilustró una noticia con una imagen generada con IA y no lo indicó. ¿Qué dilema plantea?", fuente: adepa-guia-ia, punto: "02", principios: [transparencia, veracidad], tipo: caso }
+
+  # ---- Responsabilidad ----
+  - { texto: "¿Qué dice la Guía de ADEPA sobre la supervisión humana de la IA?", fuente: adepa-guia-ia, punto: "01", principios: [responsabilidad], tipo: norma }
+  - { texto: "¿Qué control humano exigen los medios argentinos antes de publicar contenido hecho con IA?", fuente: adepa-informe-ia-2026, seccion: "Human in the loop", principios: [responsabilidad], tipo: concepto }
+  - { texto: "¿Qué riesgos de la IA debe evaluar un medio según la Guía de ADEPA?", fuente: adepa-guia-ia, punto: "03", principios: [responsabilidad], tipo: norma }
+  - { texto: "¿Quién debe hacerse cargo de los proyectos de IA en un medio?", fuente: adepa-guia-ia, punto: "06", principios: [responsabilidad], tipo: concepto }
+  - { texto: "Un portal quiere publicar notas escritas con IA sin revisión de un editor. ¿Qué dilemas plantea?", fuente: adepa-guia-ia, punto: "01", principios: [responsabilidad, veracidad], tipo: caso }
+
+  # ---- Veracidad ----
+  - { texto: "¿Cómo se evitan los sesgos al entrenar modelos de IA para periodismo?", fuente: adepa-guia-ia, punto: "04", principios: [veracidad, pluralismo], tipo: concepto }
+  - { texto: "¿Cómo debe evaluar un medio si su IA funciona con precisión?", fuente: adepa-guia-ia, punto: "08", principios: [veracidad, responsabilidad], tipo: concepto }
+
+  # ---- Autoría ----
+  - { texto: "¿Quién es dueño de una nota firmada por un colaborador?", fuente: ar-ley-11723, articulo: "29", principios: [autoria], tipo: norma }
+  - { texto: "¿Puedo reutilizar una noticia de otro medio si cito la fuente?", fuente: ar-ley-11723, articulo: "28", principios: [autoria], tipo: norma }
+  - { texto: "¿Cuántas palabras de una obra puedo citar con fines didácticos?", fuente: ar-ley-11723, articulo: "10", principios: [autoria], tipo: norma }
+  - { texto: "¿Qué recomienda la Guía de ADEPA sobre derechos de autor e IA?", fuente: adepa-guia-ia, punto: "07", principios: [autoria], tipo: norma }
+  - { texto: "¿Qué obras protege la Ley 11.723 de Propiedad Intelectual?", fuente: ar-ley-11723, articulo: "1", principios: [autoria], tipo: norma }
+  - { texto: "Un medio quiere entrenar un modelo de IA con notas firmadas por colaboradores. ¿Qué dilemas de autoría plantea?", fuente: adepa-guia-ia, punto: "07", principios: [autoria], tipo: caso }
+
+  # ---- Privacidad ----
+  - { texto: "¿Puedo publicar la foto de una persona sin su consentimiento?", fuente: ar-ley-11723, articulo: "31", principios: [privacidad], tipo: norma }
+  - { texto: "¿Cuándo hace falta el consentimiento para usar datos personales?", fuente: ar-ley-25326, articulo: "5", principios: [privacidad], tipo: norma }
+  - { texto: "¿Qué son los datos sensibles y cómo los protege la Ley 25.326?", fuente: ar-ley-25326, articulo: "7", principios: [privacidad], tipo: norma }
+  - { texto: "¿Puede una persona pedir que se corrijan o supriman sus datos personales?", fuente: ar-ley-25326, articulo: "16", principios: [privacidad], tipo: norma }
+  - { texto: "¿Puede decidirse sobre una persona solo con un perfil automatizado?", fuente: ar-ley-25326, articulo: "20", principios: [privacidad, responsabilidad], tipo: norma }
+  - { texto: "Un periodista quiere publicar el diagnóstico médico de un funcionario. ¿Qué dilema plantea?", fuente: ar-ley-25326, articulo: "7", principios: [privacidad], tipo: caso }
+
+  # ---- Independencia ----
+  - { texto: "¿Qué protege la Constitución argentina sobre el secreto de las fuentes periodísticas?", fuente: ar-constitucion, articulo: "43", principios: [independencia], tipo: norma }
+  - { texto: "¿Un periodista puede perder su carnet por sus opiniones?", fuente: ar-ley-12908, articulo: "5", principios: [independencia], tipo: norma }
+  - { texto: "¿Qué dice la Constitución argentina sobre la censura previa?", fuente: ar-constitucion, articulo: "14", principios: [independencia, pluralismo], tipo: norma }
+  - { texto: "Un juez pide a un periodista el nombre de su fuente reservada. ¿Qué dilema plantea?", fuente: ar-constitucion, articulo: "43", principios: [independencia], tipo: caso }
+
+  # ---- Pluralismo ----
+  - { texto: "¿Qué contenidos discriminatorios debe evitar la programación de radio y televisión?", fuente: ar-ley-26522, articulo: "70", principios: [pluralismo], tipo: norma }
+  - { texto: "¿Qué límites pone la Ley 26.522 a la concentración de licencias de radio y televisión?", fuente: ar-ley-26522, articulo: "45", principios: [pluralismo], tipo: norma }
+  - { texto: "¿Qué objetivos fija la Ley 26.522 para los medios audiovisuales?", fuente: ar-ley-26522, articulo: "3", principios: [pluralismo, responsabilidad], tipo: norma }
+
+  # ---- Otros países de Latinoamérica ----
+  - { texto: "¿Puede una persona pedir que se revise una decisión tomada solo por un sistema automatizado según la LGPD de Brasil?", fuente: br-lgpd, articulo: "20", principios: [privacidad, responsabilidad], tipo: norma }
+  - { texto: "¿Qué dice el Código de Ética de los periodistas brasileños sobre el secreto de la fuente?", fuente: br-fenaj-codigo, articulo: "5", principios: [independencia], tipo: norma }
+  - { texto: "¿Cuál es el compromiso fundamental del periodista según el código de FENAJ?", fuente: br-fenaj-codigo, articulo: "4", principios: [veracidad], tipo: norma }
+  - { texto: "¿Qué prohíbe la Ley Orgánica de Comunicación de Ecuador sobre la censura previa?", fuente: ec-loc, articulo: "18", principios: [independencia], tipo: norma }
+  - { texto: "¿Qué es el derecho a la rectificación en la Ley Orgánica de Comunicación de Ecuador?", fuente: ec-loc, articulo: "23", principios: [veracidad, responsabilidad], tipo: norma }
+  - { texto: "¿Protege la Constitución del Ecuador la reserva de la fuente y la cláusula de conciencia?", fuente: ec-constitucion, articulo: "20", principios: [independencia], tipo: norma }
+  - { texto: "¿Qué principios rigen el gasto en comunicación social de los entes públicos en México?", fuente: mx-ley-comunicacion-social, articulo: "5", principios: [transparencia], tipo: norma }
+  - { texto: "¿Qué dicen los códigos de ética de los medios mexicanos sobre la veracidad?", fuente: mx-codigos-etica, seccion: "Veracidad", principios: [veracidad], tipo: concepto }
+  - { texto: "¿Qué derechos de información y expresión reconoce la Constitución del Perú?", fuente: pe-constitucion, articulo: "2", principios: [independencia, privacidad], tipo: norma }
+  - { texto: "¿Qué deben contener los códigos de ética de la radio y la televisión en Perú?", fuente: pe-ley-radio-tv, articulo: "34", principios: [responsabilidad], tipo: norma }
+  - { texto: "¿Qué funciones tiene la Corte Constitucional de Colombia?", fuente: co-corte-funciones, seccion: "Funciones", principios: [independencia], tipo: concepto }
+  - { texto: "¿Cuándo responde una plataforma por el contenido de terceros según el Marco Civil da Internet de Brasil?", fuente: br-marco-civil, articulo: "19", principios: [responsabilidad, independencia], tipo: norma }
+  - { texto: "¿Qué exige el TSE de Brasil cuando la propaganda electoral usa contenido generado con inteligencia artificial?", fuente: br-tse-23610, articulo: "9-B", principios: [transparencia], tipo: norma }
+  - { texto: "¿Prohíbe el TSE los deepfakes en la propaganda electoral?", fuente: br-tse-23610, articulo: "9-C", principios: [veracidad], tipo: norma }
+  - { texto: "¿Se puede usar un video falso hecho con inteligencia artificial en una campaña electoral en Brasil?", fuente: br-tse-23610, articulo: "9-C", principios: [veracidad], tipo: norma }
+  - { texto: "¿Qué derechos tiene el titular de datos personales según la Ley 1581 de Colombia?", fuente: co-ley-1581, articulo: "8", principios: [privacidad], tipo: norma }
+  - { texto: "¿Qué dice la Constitución de México sobre la libertad de difundir información?", fuente: mx-constitucion, articulo: "7", principios: [independencia], tipo: norma }
+  - { texto: "¿Qué dice la Constitución del Perú sobre la libertad de expresión e información?", fuente: pe-constitucion, articulo: "2", parte: 1, principios: [independencia, pluralismo], tipo: norma }
+  - { texto: "¿Qué dice la Constitución del Ecuador sobre la libertad de expresión?", fuente: ec-constitucion, articulo: "66", parte: 1, principios: [independencia, pluralismo], tipo: norma }
+  - { texto: "¿Protege la Constitución del Perú al periodista que no quiere revelar su fuente?", fuente: pe-constitucion, articulo: "2", parte: 4, principios: [independencia], tipo: norma }
+  - { texto: "¿Qué protege la Constitución del Perú sobre la intimidad, la voz y la imagen propias?", fuente: pe-constitucion, articulo: "2", parte: 3, principios: [privacidad], tipo: norma }
+  - { texto: "¿Qué principios rigen el tratamiento de datos personales según la Ley 1581 de Colombia?", fuente: co-ley-1581, articulo: "4", principios: [privacidad, transparencia], tipo: norma }

@@ -1,5 +1,25 @@
 # Avance de implementación — DilemaBot
 
+## v2 (14-dic-2026)
+
+Implementada en local según el [Plan v2](planificacion/Plan_V2_DilemaBot.md). Mediciones, diferencias con el plan y pendientes: [§16](planificacion/Plan_V2_DilemaBot.md#16-estado-de-la-implementación-14-dic-2026). Uso: [manual](manual_usuario.md).
+
+| Parte | Estado | Detalle |
+|---|---|---|
+| Chat | ✅ | Niveles de detalle, filtros, comparador, «Mejorar mi pregunta», aclaración de ambiguas, premisas falsas, seguimiento, directorio, historial local, exportar, valorar |
+| Revisor | ✅ | Semáforo inmediato, explicación con el modelo local, bitácora en PDF, mapa del dilema |
+| Simulador | ✅ | 10 casos provisionales |
+| Corpus de otros países (16-dic) | ✅ | Brasil, Colombia, Ecuador, México y Perú: 21 fuentes nuevas, 4.758 fragmentos; manejo por país; banco: recuperación 59/62, calibración 0/0, con el modelo 86/86 y 0 citas inexistentes (media 16,8 s) ([§18](planificacion/Plan_V2_DilemaBot.md#18-corpus-ampliado-a-otros-países-16-dic-2026)) |
+| Búsqueda web de respaldo | ✅ | Solo sitios confiables, separada y marcada como no confirmada; falta evaluarla con un banco ([§17](planificacion/Plan_V2_DilemaBot.md#17-búsqueda-web-de-respaldo-14-dic-2026)) |
+| Velocidad (Ryzen 7 + RTX 3050 Ti) | ✅ | 11,0 s de media; antes, 43,8 s |
+| Pruebas | ✅ | 157 pruebas con pytest (117 al cerrar la v2; 132 con el corpus ampliado; 157 con el manejo por país y el Revisor por país) y recorrido completo en Edge, en escritorio y a 375 px |
+| Exactitud de las respuestas | 🟡 | Sin puntuar por personas; hay errores conocidos |
+| Evaluación independiente del Revisor, SUS y perfil CPU | ⬜ | Dependen del equipo |
+
+Lo que sigue describe la v1.
+
+---
+
 > 13-nov-2026 · Semana 6 · Basado en el [Plan de desarrollo](planificacion/Plan_Desarrollo_DilemaBot.md)
 
 ## Qué funciona

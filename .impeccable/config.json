@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "frontend/index.html"
+        ],
+        "createdAt": "2026-12-14T19:41:01.009Z",
+        "reason": "Claude: falso positivo; supone fondo blanco. Medido en Edge sobre el fondo real: ningún texto por debajo de 4,5:1 en las 4 vistas"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-14T19:41:01.150Z",
+        "reason": "Claude: tipografía definida en docs/diseno/DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-14T19:41:01.291Z",
+        "reason": "Claude: tipografía definida en docs/diseno/DESIGN.md"
+      }
+    ]
+  }
+}

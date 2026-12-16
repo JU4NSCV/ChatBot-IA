@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 import json
+import os
 
 import pytest
+
+os.environ["BUSQUEDA_WEB"] = "0"  # las pruebas no salen a internet
 
 from dilemabot.core.config import DOCS_DIR, FUENTES_PATH, Settings
 from dilemabot.llm import LLMError
@@ -52,7 +55,7 @@ def index(fuentes) -> Index:
 
 @pytest.fixture()
 def settings(tmp_path) -> Settings:
-    return Settings(index_dir=tmp_path)
+    return Settings(index_dir=tmp_path, responder_sin_embeddings=True, busqueda_web=False, ollama_precalentar=False)  # sin Ollama: solo BM25
 
 
 @pytest.fixture()

@@ -7,12 +7,17 @@ from dataclasses import asdict, dataclass
 
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 # Cubre los formatos del corpus: «ARTÍCULO 14 bis.-», «### Artículo 1º», «**ARTICULO 1º** —»,
-# «### ARTICULO 1° — (Objeto).» y «Art. 1º)–».
+# «### ARTICULO 1° — (Objeto).» y «Art. 1º)–»; también los de otros países: «Art. 42.1.-»,
+# «Art. 55-A.» y, en portugués, «Artigo 3º».
 ARTICLE_RE = re.compile(
-    r"^(?:#{1,6}\s*)?(?:\*\*)?\s*(?:ART[IÍ]CULO|Art\.)\s*(\d+)\s*[°º]?\s*(bis|ter|quater)?\b",
+    r"^(?:#{1,6}\s*)?(?:\*\*)?\s*(?:ART[IÍ]CULO|ARTIGO|Art\.)\s*(\d+(?:\.\d+(?!\d))?)\s*(?:[°º]|o(?![a-záéíóúñ]))?"  # «6o.» en México
+    r"(?:\s*-\s*(?P<letra>[A-Z])(?![a-z]))?\s*[°º]?\s*(bis|ter|quater)?\b",
     re.IGNORECASE,
 )
-NOISE_RE = re.compile(r"^(sin reglamentar|derogado|vetado|observado)\.?$", re.IGNORECASE)
+# «Sin reglamentar», «Derogado.» y, en Brasil, «(Revogado pela Resolução nº 23.714/2022)»
+NOISE_RE = re.compile(
+    r"^\(?(sin reglamentar|derogad[oa]|revogad[oa]|vetad[oa]|observad[oa])\b[^()]{0,100}\)?\.?$", re.IGNORECASE
+)
 CONTEXT_HEADING_RE = re.compile(r"^(decreto|anexo)\b", re.IGNORECASE)
 
 MAX_CHARS = 1800
@@ -27,6 +32,7 @@ class Chunk:
     articulo: str | None  # «43», «14 bis» o None
     cita: str  # texto de la cita, p. ej. «Ley 26.522 (Argentina), art. 45»
     texto: str
+    pagina: int | None = None  # página del PDF original donde empieza el fragmento
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -56,7 +62,8 @@ def _blocks(markdown: str) -> list[_Block]:
         art = ARTICLE_RE.match(line)
         head = HEADING_RE.match(line)
         if art:
-            numero = art.group(1) + (f" {art.group(2).lower()}" if art.group(2) else "")
+            numero = art.group(1) + (f"-{art['letra'].upper()}" if art["letra"] else "")
+            numero += f" {art.group(3).lower()}" if art.group(3) else ""
             current = _Block(path=path(), articulo=numero, lines=[line.lstrip("# ").strip()])
             blocks.append(current)
         elif head:

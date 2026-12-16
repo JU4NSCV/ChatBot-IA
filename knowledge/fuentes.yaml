@@ -7,6 +7,9 @@
 #   titulo_corto     nombre que aparece en las citas («Ley 26.522, art. 45»)
 #   pais             país al que pertenece la norma o el documento
 #   tipo             constitucion | ley | guia | informe | tabla
+#   organismo        quién emitió el documento
+#   tipo_medio       claves de dominio.yaml: todos | prensa | audiovisual | digital
+#   principios       principios éticos que trata (claves de dominio.yaml)
 #   archivo          Markdown dentro de knowledge/documentos/ que se ingiere
 #   pdf              PDF original dentro de knowledge/pdf/ (se sirve en /corpus/pdf/)
 #   url              enlace a la fuente original
@@ -14,14 +17,23 @@
 #   nota_vigencia    advertencia que el bot muestra cuando la vigencia no es «vigente»
 #   motivo_inclusion por qué está en el corpus
 #   agregado_por     quién la incorporó
+#   idioma           código del idioma si no es español: «pt», «en»… (el bot responde en español)
+#   peso             opcional, por defecto 1; < 1 baja la fuente en el orden (no en la evidencia)
+#   otras_urls       otras copias del mismo documento
+
+# Última vez que se agregó o cambió un documento (se muestra en la interfaz).
+corpus_actualizado: 2026-12-16
 
 fuentes:
   - id: ar-constitucion
-    alias: ["constitución argentina", "constitución nacional", "constitución"]
+    alias: ["constitución argentina", "constitución nacional", "constitución de argentina", "constitución de la nación argentina", "constitución"]
     titulo: Constitución de la Nación Argentina
     titulo_corto: Constitución Nacional (Argentina)
     pais: Argentina
     tipo: constitucion
+    organismo: Congreso General Constituyente
+    tipo_medio: [todos, prensa]
+    principios: [independencia, pluralismo, privacidad]
     archivo: ar-constitucion.md
     pdf: ar-constitucion.pdf
     url: https://www.oas.org/dil/esp/constitucion_de_la_nacion_argentina.pdf
@@ -36,6 +48,9 @@ fuentes:
     titulo_corto: Ley 26.522 (Argentina)
     pais: Argentina
     tipo: ley
+    organismo: Congreso de la Nación Argentina
+    tipo_medio: [audiovisual]
+    principios: [pluralismo, responsabilidad]
     archivo: ar-ley-26522.md
     pdf: ar-ley-26522.pdf
     url: https://bamuac.unc.edu.ar/sites/bamuac.unc.edu.ar/files/servicios-de-comunicacion-audiovisual-ley-26522.pdf
@@ -52,6 +67,9 @@ fuentes:
     titulo_corto: Ley 11.723 (Argentina)
     pais: Argentina
     tipo: ley
+    organismo: Congreso de la Nación Argentina
+    tipo_medio: [todos, prensa, digital]
+    principios: [autoria, privacidad]
     archivo: ar-ley-11723.md
     pdf: ar-ley-11723.pdf
     url: https://www.ign.gob.ar/descargas/biblioteca/ley11723.pdf
@@ -66,6 +84,9 @@ fuentes:
     titulo_corto: Ley 25.326 (Argentina)
     pais: Argentina
     tipo: ley
+    organismo: Congreso de la Nación Argentina
+    tipo_medio: [todos, digital]
+    principios: [privacidad, responsabilidad]
     archivo: ar-ley-25326.md
     pdf: ar-ley-25326.pdf
     url: https://www.oas.org/juridico/pdfs/arg_ley25326.pdf
@@ -80,6 +101,9 @@ fuentes:
     titulo_corto: Ley 12.908, Estatuto del Periodista (Argentina)
     pais: Argentina
     tipo: ley
+    organismo: Congreso de la Nación Argentina
+    tipo_medio: [prensa]
+    principios: [independencia]
     archivo: ar-ley-12908.md
     pdf: ar-ley-12908.pdf
     url: https://www.argentina.gob.ar/normativa/nacional/norma-43608/actualizacion
@@ -96,6 +120,9 @@ fuentes:
     titulo_corto: Informe ADEPA «IA y medios argentinos 2026»
     pais: Argentina
     tipo: informe
+    organismo: ADEPA
+    tipo_medio: [todos, prensa, digital]
+    principios: [transparencia, responsabilidad, autoria, veracidad]
     archivo: adepa-informe-ia-2026.md
     pdf: adepa-informe-ia-2026.pdf
     url: https://adepa.org.ar/wp-content/uploads/2026/09/Inteligencia-artificial-y-medios-argentinos-2026-adopcion-gobernanza-y-sostenibilidad.pdf
@@ -110,6 +137,9 @@ fuentes:
     titulo_corto: Guía ADEPA para el uso de la IA
     pais: Argentina
     tipo: guia
+    organismo: ADEPA
+    tipo_medio: [todos, prensa, digital]
+    principios: [transparencia, responsabilidad, autoria, veracidad, pluralismo]
     archivo: adepa-guia-ia.md
     pdf: adepa-guia-ia.pdf
     url: https://adepa.org.ar/recomendacionesusoiaenmedios/guia-para-el-uso-de-la-ia-en-los-medios-argentinos.pdf
@@ -124,6 +154,9 @@ fuentes:
     titulo_corto: Tabla de normas argentinas del ejercicio periodístico
     pais: Argentina
     tipo: tabla
+    organismo: Equipo docente del reto
+    tipo_medio: [todos, prensa, audiovisual, digital]
+    principios: []
     archivo: ar-tabla-normas.md
     pdf: ar-tabla-normas.pdf
     url: ""
@@ -131,3 +164,375 @@ fuentes:
     nota_vigencia: ""
     motivo_inclusion: Corpus inicial entregado por el equipo docente (relaciona cada tipo de medio con su marco legal).
     agregado_por: equipo docente
+
+  - id: br-lgpd
+    alias: ["lgpd", "ley 13.709", "ley 13709", "lei 13.709", "lei geral de proteção de dados", "ley general de protección de datos"]
+    titulo: "Ley General de Protección de Datos Personales (LGPD), Ley nº 13.709/2018 de Brasil, traducción al español de la ANPD"
+    titulo_corto: "LGPD, Ley 13.709 (Brasil)"
+    pais: Brasil
+    tipo: ley
+    organismo: "Congreso Nacional de Brasil (traducción: ANPD)"
+    tipo_medio: [todos, digital]
+    principios: [privacidad, transparencia, responsabilidad]
+    archivo: br-lgpd.md
+    pdf: br-lgpd.pdf
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/outros-documentos-e-publicacoes-institucionais/lei-lgpd-em-espanhol-atualizada-pos-lei-no-15-352.pdf/@@display-file/file
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: datos personales y decisiones automatizadas en Brasil."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-fenaj-codigo
+    alias: ["fenaj", "código de ética dos jornalistas brasileiros", "código de ética de los periodistas brasileños", "codigo de etica dos jornalistas"]
+    titulo: "Código de Ética dos Jornalistas Brasileiros (FENAJ), redacción aprobada el 13 de diciembre de 2025"
+    titulo_corto: "Código de Ética dos Jornalistas Brasileiros, FENAJ (Brasil)"
+    pais: Brasil
+    tipo: guia
+    organismo: "Federação Nacional dos Jornalistas (FENAJ)"
+    tipo_medio: [todos, prensa]
+    principios: [veracidad, independencia, responsabilidad, privacidad]
+    archivo: br-fenaj-codigo.md
+    pdf: ""
+    url: https://fenaj.org.br/codigo-de-etica-dos-jornalistas-brasileiros/
+    otras_urls: [https://fenaj.org.br/wp-content/uploads/2016/08/codigo_de_etica_dos_jornalistas_brasileiros-1.pdf]
+    idioma: pt
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: código deontológico de los periodistas de Brasil."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-fenaj-codigo-2007
+    alias: ["código de ética de 2007"]
+    titulo: "Código de Ética dos Jornalistas Brasileiros (FENAJ), redacción de 2007"
+    titulo_corto: "Código de Ética dos Jornalistas Brasileiros 2007, FENAJ (Brasil)"
+    pais: Brasil
+    tipo: guia
+    organismo: "Federação Nacional dos Jornalistas (FENAJ)"
+    tipo_medio: [todos, prensa]
+    principios: [veracidad, independencia, responsabilidad]
+    archivo: br-fenaj-codigo-2007.md
+    pdf: br-fenaj-codigo-2007.pdf
+    url: https://fenaj.org.br/wp-content/uploads/2016/08/codigo_de_etica_dos_jornalistas_brasileiros-1.pdf
+    idioma: pt
+    peso: 0.5  # redacción anterior: sin esto ocupaba puestos junto a la vigente (C04 del banco)
+    vigencia: modificada
+    nota_vigencia: >-
+      Hay una redacción posterior, aprobada el 13 de diciembre de 2025 en el 40º Congreso Nacional de los Periodistas. Consulte esa versión.
+    motivo_inclusion: "Documentos complementarios del equipo: versión en PDF enlazada por el equipo."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-abi-codigo
+    alias: ["abi", "associação brasileira de imprensa"]
+    titulo: "Código de Ética dos Jornalistas Brasileiros publicado por la Associação Brasileira de Imprensa (ABI)"
+    titulo_corto: "Código de Ética dos Jornalistas, ABI (Brasil)"
+    pais: Brasil
+    tipo: guia
+    organismo: "Associação Brasileira de Imprensa (ABI)"
+    tipo_medio: [todos, prensa]
+    principios: [veracidad, independencia, responsabilidad]
+    archivo: br-abi-codigo.md
+    pdf: ""
+    url: https://www.abi.org.br/institucional/legislacao/codigo-de-etica-dos-jornalistas-brasileiros/
+    idioma: pt
+    vigencia: modificada
+    nota_vigencia: >-
+      Es una redacción anterior del código. La vigente es la de FENAJ, aprobada en diciembre de 2025.
+    motivo_inclusion: "Documentos complementarios del equipo: versión publicada por la ABI."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-conar-codigo
+    alias: ["conar", "código brasileiro de autorregulamentação publicitária", "autorregulación publicitaria", "código de autorregulamentação"]
+    titulo: "Código Brasileiro de Autorregulamentação Publicitária (CONAR), edición 2026"
+    titulo_corto: "Código CONAR 2026 (Brasil)"
+    pais: Brasil
+    tipo: guia
+    organismo: "Conselho Nacional de Autorregulamentação Publicitária (CONAR)"
+    tipo_medio: [todos, audiovisual, digital]
+    principios: [veracidad, responsabilidad, transparencia]
+    archivo: br-conar-codigo.md
+    pdf: br-conar-codigo.pdf
+    url: https://conar.wpenginepowered.com/wp-content/uploads/2026/08/Codigo_CONAR_2026.pdf
+    idioma: pt
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: autorregulación de la publicidad en Brasil."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-secom-codigo
+    alias: ["código de autorregulamentação da secom"]
+    titulo: "Código Brasileiro de Autorregulamentação Publicitária, versión publicada por la Secom"
+    titulo_corto: "Código de Autorregulamentação Publicitária, versión Secom (Brasil)"
+    pais: Brasil
+    tipo: guia
+    organismo: "CONAR (publicado por la Secretaría de Comunicación Social)"
+    tipo_medio: [todos, audiovisual, digital]
+    principios: [veracidad, responsabilidad]
+    archivo: br-secom-codigo.md
+    pdf: br-secom-codigo.pdf
+    url: https://www.gov.br/secom/pt-br/acesso-a-informacao/legislacao/ca2digobrasdeautoregulanovo.pdf
+    idioma: pt
+    vigencia: modificada
+    nota_vigencia: >-
+      Es una edición anterior del código del CONAR. La vigente es la de 2026.
+    motivo_inclusion: "Documentos complementarios del equipo: versión publicada por el gobierno de Brasil."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-propiedad-intelectual
+    alias: ["brazilian legal support", "propiedad intelectual en brasil", "derechos de autor en brasil"]
+    titulo: "Propiedad intelectual y protección de derechos de autor en Brasil (Elias & Saad, Brazilian Legal Support)"
+    titulo_corto: "Propiedad intelectual en Brasil, Brazilian Legal Support"
+    pais: Brasil
+    tipo: informe
+    organismo: "Elias & Saad – Bufete de Abogados"
+    tipo_medio: [todos, audiovisual, digital]
+    principios: [autoria]
+    archivo: br-propiedad-intelectual.md
+    pdf: ""
+    url: https://brazilianlegalsupport.com/es/propiedad-intelectual-y-proteccion-de-derechos-de-autor-en-brasil/
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: página de un bufete de abogados; describe servicios, no es una norma."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: co-corte-funciones
+    alias: ["corte constitucional de colombia", "corte constitucional"]
+    titulo: "Funciones de la Corte Constitucional de Colombia"
+    titulo_corto: "Funciones de la Corte Constitucional (Colombia)"
+    pais: Colombia
+    tipo: informe
+    organismo: "Corte Constitucional de Colombia"
+    tipo_medio: [todos]
+    principios: [independencia]
+    archivo: co-corte-funciones.md
+    pdf: ""
+    url: https://www.corteconstitucional.gov.co/lacorte/funciones
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: papel de la Corte Constitucional, cuya doctrina regula la libertad de información."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: ec-loc
+    alias: ["ley orgánica de comunicación", "ley organica de comunicacion", "loc", "ley de comunicación de ecuador", "ley de comunicación del ecuador"]
+    titulo: "Ley Orgánica de Comunicación del Ecuador (texto con las reformas de 2019)"
+    titulo_corto: "Ley Orgánica de Comunicación (Ecuador)"
+    pais: Ecuador
+    tipo: ley
+    organismo: "Asamblea Nacional del Ecuador"
+    tipo_medio: [todos, prensa, audiovisual, digital]
+    principios: [veracidad, responsabilidad, pluralismo, independencia, privacidad]
+    archivo: ec-loc.md
+    pdf: ec-loc.pdf
+    url: https://www.telecomunicaciones.gob.ec/wp-content/uploads/2020/01/Ley-Organica-de-Comunicaci%C3%B3n.pdf
+    vigencia: por_verificar
+    nota_vigencia: >-
+      Este texto recoge las reformas de 2019. La ley tuvo reformas posteriores (2022); verifique el texto vigente en el Registro Oficial.
+    motivo_inclusion: "Documentos complementarios del equipo: principal ley de comunicación de Ecuador."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: ec-constitucion
+    alias: ["constitución del ecuador", "constitución de ecuador", "constitución ecuatoriana", "constitución de la república del ecuador"]
+    titulo: "Constitución de la República del Ecuador (actualizada a enero de 2021)"
+    titulo_corto: "Constitución de la República (Ecuador)"
+    pais: Ecuador
+    tipo: constitucion
+    organismo: "Asamblea Constituyente del Ecuador"
+    tipo_medio: [todos, prensa]
+    principios: [veracidad, independencia, pluralismo, privacidad, responsabilidad]
+    archivo: ec-constitucion.md
+    pdf: ec-constitucion.pdf
+    url: https://www.defensa.gob.ec/wp-content/uploads/downloads/2021/02/Constitucion-de-la-Republica-del-Ecuador_act_ene-2021.pdf
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: derechos a la comunicación y a la información en Ecuador."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: mx-ley-comunicacion-social
+    alias: ["ley general de comunicación social", "lgcs", "ley de comunicación social"]
+    titulo: "Ley General de Comunicación Social de México"
+    titulo_corto: "Ley General de Comunicación Social (México)"
+    pais: México
+    tipo: ley
+    organismo: "Congreso de la Unión (México)"
+    tipo_medio: [todos, audiovisual, digital]
+    principios: [transparencia, responsabilidad, pluralismo]
+    archivo: mx-ley-comunicacion-social.md
+    pdf: mx-ley-comunicacion-social.pdf
+    url: https://www.gob.mx/indesol/documentos/ley-general-de-comunicacion-social-marco-normativo
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: publicidad oficial y comunicación de los entes públicos en México."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: mx-cdhcm-etica
+    alias: ["cdhdf", "cdhcm", "ética y autorregulación", "etica y autorregulacion"]
+    titulo: "Ética y autorregulación de los medios de comunicación (Comisión de Derechos Humanos del Distrito Federal, México)"
+    titulo_corto: "Ética y autorregulación, CDHDF (México)"
+    pais: México
+    tipo: informe
+    organismo: "Comisión de Derechos Humanos del Distrito Federal (hoy CDHCM)"
+    tipo_medio: [todos, prensa, audiovisual]
+    principios: [veracidad, independencia, responsabilidad, pluralismo, privacidad]
+    archivo: mx-cdhcm-etica.md
+    pdf: mx-cdhcm-etica.pdf
+    url: https://cdhcm.org.mx/wp-content/uploads/2015/06/etica-y-autorregulacion.pdf
+    vigencia: vigente
+    peso: 0.7  # libro de 1.100 fragmentos sobre ética en general: sin esto aparecía en 25 de 58 búsquedas del banco
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: análisis y compilación sobre deontología y autorregulación de los medios en México."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: mx-codigos-etica
+    alias: ["códigos de ética en méxico", "codigos de etica en mexico"]
+    titulo: "Códigos de ética en México: análisis de los códigos éticos de los medios mexicanos"
+    titulo_corto: "Códigos de ética en México (análisis)"
+    pais: México
+    tipo: informe
+    organismo: "Libro «Códigos de ética en México» (capítulo de análisis)"
+    tipo_medio: [todos, prensa, audiovisual]
+    principios: [veracidad, independencia, responsabilidad]
+    archivo: mx-codigos-etica.md
+    pdf: ""
+    url: https://reader.digitalbooks.pro/content/preview/books/14613/book/Codigos_de_etica_en_Mexico_split_016.html
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: texto convertido por el equipo desde la vista previa del libro."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: pe-constitucion
+    alias: ["constitución del perú", "constitución de perú", "constitución peruana", "constitución política del perú"]
+    titulo: "Constitución Política del Perú (edición del Congreso, 2026)"
+    titulo_corto: "Constitución Política (Perú)"
+    pais: Perú
+    tipo: constitucion
+    organismo: "Congreso Constituyente Democrático (edición del Congreso de la República)"
+    tipo_medio: [todos, prensa]
+    principios: [veracidad, independencia, pluralismo, privacidad]
+    archivo: pe-constitucion.md
+    pdf: pe-constitucion.pdf
+    url: https://www.congreso.gob.pe/constitucion-del-peru-y-reglamento/
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: libertades de información, opinión y expresión en Perú."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: pe-ley-radio-tv
+    alias: ["ley de radio y televisión", "ley 28278", "ley de radio y television"]
+    titulo: "Ley de Radio y Televisión del Perú (Ley 28278): análisis y comentarios"
+    titulo_corto: "Ley de Radio y Televisión 28278 (Perú)"
+    pais: Perú
+    tipo: ley
+    organismo: "Congreso de la República del Perú (edición comentada de la Asociación de Comunicadores Sociales Calandria)"
+    tipo_medio: [audiovisual]
+    principios: [pluralismo, responsabilidad, independencia]
+    archivo: pe-ley-radio-tv.md
+    pdf: pe-ley-radio-tv.pdf
+    url: https://www2.congreso.gob.pe/sicr/cendocbib/con2_uibd.nsf/64F8FA6092F905AF05257853005A7D80/$FILE/LEY_DE_RADIO_Y_TELEVISI%C3%93N.pdf
+    vigencia: por_verificar
+    nota_vigencia: >-
+      Es una edición comentada de 2005: incluye el texto de la ley, su reglamento y comentarios. La ley pudo modificarse después; verifique el texto vigente.
+    motivo_inclusion: "Documentos complementarios del equipo: regulación de la radio y la televisión en Perú."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: pe-sip-base-legal
+    alias: ["sip", "sociedad interamericana de prensa", "ley de prensa del perú"]
+    titulo: "Ley de prensa del Perú: base legal (Sociedad Interamericana de Prensa)"
+    titulo_corto: "Base legal de la prensa en Perú, SIP"
+    pais: Perú
+    tipo: informe
+    organismo: "Sociedad Interamericana de Prensa (SIP)"
+    tipo_medio: [todos, prensa]
+    principios: [independencia, privacidad, autoria]
+    archivo: pe-sip-base-legal.md
+    pdf: ""
+    url: https://www.sipiapa.org/notas/1200179-ley-prensa-peru-base-legal
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: recopilación de normas peruanas sobre la prensa."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: otros-paises-resumen
+    alias: ["resumen de otros países", "otros países"]
+    titulo: "Marco normativo de la comunicación en Brasil, Colombia, Ecuador, México y Perú (resumen del equipo)"
+    titulo_corto: "Resumen del equipo sobre otros países"
+    pais: Latinoamérica
+    tipo: tabla
+    organismo: "Equipo del reto"
+    tipo_medio: [todos, prensa, audiovisual, digital]
+    principios: []
+    archivo: otros-paises-resumen.md
+    pdf: ""
+    url: ""
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: resumen por país que acompaña a los documentos."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-marco-civil
+    alias: ["marco civil", "marco civil da internet", "lei 12.965", "ley 12.965", "lei 12965", "ley 12965"]
+    titulo: "Marco Civil da Internet, Lei nº 12.965/2014 (Brasil)"
+    titulo_corto: "Marco Civil da Internet, Lei 12.965 (Brasil)"
+    pais: Brasil
+    tipo: ley
+    organismo: "Congreso Nacional de Brasil"
+    tipo_medio: [todos, digital]
+    principios: [independencia, privacidad, responsabilidad]
+    archivo: br-marco-civil.md
+    pdf: br-marco-civil.pdf
+    url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+    idioma: pt
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: principios, derechos y deberes del uso de internet en Brasil. Texto vigente de Planalto (sin las redacciones revocadas); el PDF es la página impresa."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: br-tse-23610
+    alias: ["tse", "resolução 23.610", "resolución 23.610", "resolução 23.755", "resolución 23.755", "tribunal superior eleitoral", "tribunal superior electoral"]
+    titulo: "Resolução TSE nº 23.610/2019 sobre propaganda eleitoral, compilada con las modificaciones de la Resolução nº 23.755/2026 (Brasil)"
+    titulo_corto: "Resolução TSE 23.610 (Brasil)"
+    pais: Brasil
+    tipo: ley
+    organismo: "Tribunal Superior Eleitoral (TSE)"
+    tipo_medio: [todos, audiovisual, digital]
+    principios: [transparencia, veracidad, responsabilidad]
+    archivo: br-tse-23610.md
+    pdf: br-tse-23610.pdf
+    url: https://www.tse.jus.br/legislacao/compilada/res/2019/resolucao-no-23-610-de-18-de-dezembro-de-2019
+    idioma: pt
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: reglas sobre contenido sintético generado con IA y deepfakes en la propaganda electoral (arts. 9º-B a 9º-J). Texto compilado vigente; el PDF es la página impresa."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: co-ley-1581
+    alias: ["ley 1581", "ley 1581 de 2012", "ley estatutaria 1581", "protección de datos de colombia", "habeas data colombia"]
+    titulo: "Ley Estatutaria 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales (Colombia)"
+    titulo_corto: "Ley 1581 de 2012 (Colombia)"
+    pais: Colombia
+    tipo: ley
+    organismo: "Congreso de la República de Colombia"
+    tipo_medio: [todos, digital]
+    principios: [privacidad, transparencia, responsabilidad]
+    archivo: co-ley-1581.md
+    pdf: co-ley-1581.pdf
+    url: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: protección de datos personales en Colombia."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
+
+  - id: mx-constitucion
+    alias: ["constitución de méxico", "constitución mexicana", "constitución política de los estados unidos mexicanos", "cpeum"]
+    titulo: "Constitución Política de los Estados Unidos Mexicanos (última reforma DOF 07-10-2026)"
+    titulo_corto: "Constitución Política (México)"
+    pais: México
+    tipo: constitucion
+    organismo: "Congreso Constituyente (edición de la Cámara de Diputados)"
+    tipo_medio: [todos, prensa, audiovisual]
+    principios: [independencia, veracidad, privacidad, pluralismo]
+    archivo: mx-constitucion.md
+    pdf: mx-constitucion.pdf
+    url: https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf
+    vigencia: vigente
+    nota_vigencia: ""
+    motivo_inclusion: "Documentos complementarios del equipo: libertad de expresión y de información (arts. 6 y 7). Se omiten los transitorios de los decretos de reforma; se conservan los de 1917."
+    agregado_por: equipo (documentos complementarios, 16-dic-2026)
